@@ -1,0 +1,1873 @@
+\documentclass{article}
+
+\usepackage{svg}
+
+\usepackage[
+    backend=biber,
+    style=numeric,
+    sorting=none
+]{biblatex}
+
+\addbibresource{bib.bib}
+
+
+\usepackage[hidelinks]{hyperref}
+
+
+\usepackage{xltabular}
+\usepackage{booktabs}
+\usepackage{array}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{array,booktabs,tabularx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,shapes.geometric}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\definecolor{PTBlue}{HTML}{296DAB}
+\definecolor{PTNavy}{HTML}{183F5D}
+\definecolor{PTPale}{HTML}{EAF3F9}
+\definecolor{PTTeal}{HTML}{3D806C}
+\definecolor{PTGreenPale}{HTML}{EAF4EE}
+\definecolor{PTCoral}{HTML}{D7807E}
+\definecolor{PTGrey}{HTML}{54636F}
+\definecolor{PTLine}{HTML}{D6E0E7}
+\hypersetup{colorlinks=true,linkcolor=PTBlue,urlcolor=PTBlue,citecolor=PTBlue,pdftitle={Evolution of Post-Training Methods}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em}
+\setcounter{secnumdepth}{2}
+\titleformat{\section}{\Large\bfseries\color{PTNavy}}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\large\bfseries\color{PTNavy}}{\thesubsection}{0.7em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{PTBlue}}{}{0pt}{}[.\,]
+\titlespacing*{\section}{0pt}{15pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.2}
+\setlist[itemize]{noitemsep,topsep=2pt,leftmargin=1.4em}
+\setlist[enumerate]{noitemsep,topsep=2pt,leftmargin=1.6em}
+\newtcolorbox{ptnote}[2][]{enhanced,breakable,colback=PTPale,colframe=PTBlue!50,boxrule=.55pt,arc=2mm,left=9pt,right=9pt,top=7pt,bottom=7pt,title={#2},fonttitle=\bfseries\small,coltitle=PTNavy,#1}
+\newtcolorbox{ptgreen}[2][]{enhanced,breakable,colback=PTGreenPale,colframe=PTTeal!55,boxrule=.55pt,arc=2mm,left=9pt,right=9pt,top=7pt,bottom=7pt,title={#2},fonttitle=\bfseries\small,coltitle=PTNavy,#1}
+\tikzset{ptbox/.style={draw=PTBlue,fill=PTPale,text=PTNavy,rounded corners=2mm,align=center,font=\footnotesize,minimum height=10mm,inner sep=5pt},ptcore/.style={draw=PTBlue,fill=PTBlue,text=white,rounded corners=2mm,align=center,font=\footnotesize\bfseries,minimum height=10mm,inner sep=5pt},ptarrow/.style={-{Latex[length=2mm]},draw=PTNavy,line width=.8pt},ptoptional/.style={-{Latex[length=2mm]},draw=PTTeal,line width=.9pt,dashed}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{PTGrey}{\scriptsize EVOLUTION OF POST-TRAINING METHODS}}
+\fancyhead[R]{\textcolor{PTGrey}{\scriptsize RESEARCH GUIDE / NOVEMBER 2026}}
+\fancyfoot[C]{\textcolor{PTGrey}{\small\thepage}}
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\paperref}[2]{\href{#1}{#2}}
+
+
+
+\usepackage{tabularx}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{adjustbox}
+\usepackage{xcolor}
+
+\definecolor{PTBlue}{HTML}{426989}
+\definecolor{PTBlueDark}{HTML}{193B56}
+\definecolor{PTPale}{HTML}{D3E3F0}
+\definecolor{PTBlueEdge}{HTML}{7198B6}
+\definecolor{PTGreen}{HTML}{73947C}
+\definecolor{PTGrey}{HTML}{858E98}
+\definecolor{PTLightGrey}{HTML}{EFF2F4}
+\definecolor{PTInk}{HTML}{233444}
+
+\tikzset{
+  pt/core/.style={
+    draw=PTBlue, fill=PTBlue, text=white,
+    align=center, font=\footnotesize\bfseries,
+    rounded corners=2.2mm, inner sep=7pt
+  },
+  pt/light/.style={
+    draw=PTBlueEdge, fill=PTPale, text=PTBlueDark,
+    align=center, font=\footnotesize,
+    rounded corners=2.2mm, inner sep=6pt
+  },
+  pt/soft/.style={
+    draw=PTGrey!60, fill=PTLightGrey, text=PTInk,
+    align=center, font=\scriptsize,
+    rounded corners=1.4mm, inner sep=5pt
+  },
+  pt/outline/.style={
+    draw=PTGrey, dashed, text=PTInk, fill=white,
+    align=center, font=\footnotesize,
+    rounded corners=2mm, inner sep=6pt
+  },
+  pt/arrow/.style={
+    -{Latex[length=2.3mm]}, draw=PTInk!80,
+    line width=.75pt
+  },
+  pt/loop/.style={
+    -{Latex[length=2.3mm]}, draw=PTGreen,
+    dashed, line width=1.2pt
+  },
+  pt/support/.style={
+    -{Latex[length=2.0mm]}, draw=PTGrey,
+    dashed, line width=.85pt
+  }
+}
+
+
+
+
+
+\usepackage{graphicx} % Required for inserting images
+
+\usepackage{longtable,array,pdflscape}
+
+
+% Table packages
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+
+
+
+
+
+\title{Post Training LLMs}
+\author{henryat44 }
+\date{November 2026}
+
+\begin{document}
+% timetable 
+\newcolumntype{L}[1]{%
+    >{\raggedright\arraybackslash}p{#1}%
+}
+\maketitle
+
+Post-training lies at the heart of modern LLM development, transforming pre-trained ML models into the user friendly, (hopefully-)safe, collaborators that we are all so familiar with.
+The pre-training process, and the scale that comes with it is well known through popular culture, and post-training can seem very daunting at times. 
+It is often introduced through an RL lens, which obfuscates much of the process and dissuades non-RL specialists from engaging. 
+Therefore, we want to explore the space from first principles and share with you some fresh perspectives and ideas. 
+We hope to show how researchers constructed the entire class of systems from interchangeable ``lego-bricks`, with a focus on intuition and critical thinking whilst avoiding derivations, proofs and mathematical obfuscations. 
+
+First, our analogy. 
+Lets continue the tradition of anthropomorphising these matrices and consider how humans learn.
+Babies pick up words, meanings and semantics fairly quickly, and by age two most children can form basic \textit{I want X} style sentences. 
+But, as any parent knows, the ability to form language does \textit{not} represent a similar ability in the real world. 
+Western society requires children to be 18 to be released into the real world, what changes in that time between 2 and 18? 
+The way they learn changes, from absorbing vast amounts of low-weighted broad data, to experiencing high-weight impactful moments. 
+Specifically, babies watch passively over years, whilst children throw themselves down the stairs and learn immediately from a high impact moment. 
+They learn logic, reasoning, rule following (some people never learn this!) and life-skills after the initial phase of passive learning. 
+We can pre-train LLMs to strong semantic capabilities, but no company trusts a pre-trained model out in the world until they've learnt beyond their simple semantic capabilities and into their sophisticated capabilities, which are analogous to life skills.
+Later, I will introduce task based learning, where a child learning to bake a cake will be the analogy.
+I'm going to return to this analogy a few times so any new parents, beware! 
+
+Lets start at first-principles, introducing the problem and explore the many possible solutions, before landing on the current recipes and cutting edge research questions.
+Buckle up, and lets go!
+
+
+\section{Problem: Pre-Training Is Insufficient}
+Autoregressive pre-training asks a model to predict the next token, given preceding tokens. 
+We are sequentially sampling a distribution conditioned upon the previous tokens, and evaluating the distribution with a scaler.
+The next-token objective teaches a large text distribution, but it does not reward complying with a user's constraints. 
+These constraints, such as instruction following, alignment, safety and specialisation (referred to as \textit{production-requirements} from here, and refereed to earlier as the life-skills of children) are not represented in the \textit{one token at a time} pre-training objective, and therefore are not explicitly trained into a pre-trained model.
+
+A particular difficulty is that the desired behaviour is rarely one-dimensional. 
+Programming solutions require correctness, generality, edge-case handling and taste.
+Research writing itself requires a delicate balance of structure, exposition, detail and conciseness. 
+Given that each problem has its own set of dimensions and weightings, how could one define a loss function encompassing the wide complexity we require?
+
+This pre-training style rewards the reproduction of the training distribution. 
+The most likely continuation of a question may be another question, an irrelevant quotation, or an answer in an unhelpful format.
+
+All of this is to say that pre-training falls severely short of learning our life-skills, and we require some solution to align the reality of LLM training with our high expectations. 
+
+
+\section{Solution: Naive Solutions}
+\subsection{Continued Pre-Training}
+
+Some researchers have approached this problem by augmenting pre-training data and executing \textit{Continued Pre-Training} (CPT).
+This is particularly useful for domain capabilities \cite{gururangan2020dontstop}, however it has several drawbacks.
+Firstly, with an unchanged next-token objective, we will not be explicitly shifting our distribution towards our product requirements.
+Secondly, we run the risk of our model experiencing \textit{catastrophic forgetting}, where adapting to one domain reduces capabilities in others \cite{bethune2025forgetting}.
+
+\subsection{Prompting}
+Equally, many solutions edit the conditioning of the distribution through the previous tokens (context). 
+The intuition is that by adding production-requirements into the token history, we impose these requirements through the attention matrix. 
+
+This does, however, have several drawbacks.
+While relying on the pre-trained attention system sounds desirable, it assumes that the pre-training process encoded the production-requirements in the attention system strongly enough that it is never ignored.
+In post-training jargon, the issue is that the model never learnt to \textit{reliably} behave in our desired way.
+
+
+\section{Solution: Post-Training}
+We have a model that outputs valid language, now lets refine that model to output \textit{desired} language, adhering to our production-requirements. 
+We do this by editing the data and objective, ushering in a new style of training called \textit{post-}training.
+
+We generate tasks representative of our production-requirements, gather feedback on those tasks, generate model outputs of the task solutions, evaluate the solutions and then update the model weights according to the feedback, following this high level loop
+\begin{quote}
+    \centering
+    $
+    \underbrace{\text{Select Tasks}}_{\text{What To Learn}} \rightarrow \underbrace{\text{Generate Outputs}}_{\text{Model Inference}} \rightarrow \underbrace{\text{Evaluate}}_{\text{Is it good?}} \rightarrow 
+    \underbrace{\text{Construct Signal}}_{\text{Represent good-ness}} \rightarrow \underbrace{\text{Update Model}}_{\text{Change Behaviour}},
+    $
+\end{quote}
+which is visualised in Figure \ref{fig:main_visual}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/Exaclidraw_main_visual__1.png}
+    \caption{The Post-Training Loop.}
+    \label{fig:main_visual}
+\end{figure}
+Importantly, we can now evaluate complete responses, instead of only asking whether its individual tokens were probable. 
+Different methods convert this judgement into different learning signals.
+
+
+\clearpage
+\section{Anatomy of a Modern Post-Training System}
+This simple loop abstracts away a \textit{lot} of implementation detail, some of which I show in Appendix Table \ref{tab:post-training-taxonomy}.
+Because we change so much of the process when moving from pre-training to post-training (the data, evaluation and update), we have an almost clean slate of research questions to ask.
+Therefore, we must investigate the full end-to-end system, from dataset generation to update rule and explore a wide taxonomy of lego-bricks, as shown in Figure \ref{fig:taxonomy}.
+
+
+
+\subsection{Dataset: What the Metric Measures?}
+Lets start by designing with a post-training dataset. 
+We must \textbf{pick our task/s}, gather examples and evaluate them. 
+
+
+\begin{itemize}
+    \item \textbf{What we want to measure?} because it constrains our dataset structure, and
+    \item \textbf{How we obtain that measurement}, which constrains our evaluation method.
+\end{itemize}
+
+The three below cases can overlap.
+For example, a coding task might have an expert solution, two responses preferred by a reviewer, and a test suite, meaning that we could use the same task with SFT, DPO or RL. 
+
+\subsubsection{Demonstration}
+This requires a complete end-to-end demonstration of the task.
+Imagine teaching a child to make a cake by making it with them first.
+Thinking in usual ML terms, the inputs are the task and its context, whilst the label is a demonstrated response. 
+We train the model to reproduce that response, normally using token-level cross-entropy rather than a separate correctness score.
+This is normally an offline dataset where somebody prepares examples worth copying before the update begins.
+It is often called a \textit{golden dataset}.
+
+
+\subsubsection{Preferences}
+Preference uses comparisons rather than requiring one perfect response.
+We can ask whether answer A is better than answer B, or rank several attempts according to usefulness, correctness or style. 
+Preference may be online (during training) or offline (ready at initialisation time).
+Two key options constrain our downstream choices:
+\begin{itemize}
+    \item \textbf{Pairwise preferences:} Compare two responses to the same task and identify which is preferred. Neither requires an expert demonstration.
+    Allows for SFT, DPO and reward-model training for PPO.
+    \item \textbf{Groups of scored responses:} This simply ranks responses against each other, rather than displaying an end-to-end response.
+    Here the group is the response count. 
+    For a cake making child, this means asking them to make 10
+    cakes and giving them a ranking, from which they can make another ten for another ranking, and so on,
+    until you have a perfect cake. 
+    This groupwise action enables GRPO.
+\end{itemize}
+A comparison only establishes what we preferred \textit{among the cakes we saw}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/training_data_example.png}
+    \caption{
+    Examples of Post-Training Data Structures.
+    Heuristically, process and step-wise Trajectory Feedback are synonyms, one acts on agent actions and the otehr on reasoning traces.
+    Scalar reward is often a simple error metric.
+    A teacher distribution is normally actually a 2D representation of output tokens, here we show just 1D -- the first output token -- so you may imagine a practical Teacher Distribution as a matrix with columns of First token probabilities, second, third etc. 
+    }
+    \label{fig:example_training_data}
+\end{figure}
+
+
+\subsection{Evaluation: Where Is Metric From?}
+Once we have a dataset, and we can pass that data through our model for its output, we need to evaluate it.
+The choice of dataset structure imposes some constraints on us, which we will discuss below.
+The evaluation step gives the model \textit{feedback}, lets see the ways we can find it.
+
+\subsubsection{Human Labels}
+The most intuitive way of evaluating a model's output is to compare it to human derives labels, whether they are structured as preferences or demonstrations. 
+For example, we may be focused on a less automate-able task, such as creative writing.
+We need to evaluate preference here, because one output paragraph is not naturally correct/incorrect, it is better/worse than some other paragraph. 
+Generally, human labelled feedback must be generated once at the start and frozen, due to its cost.
+In our child analogy, this is similar to having a preset list of scenarios to teach a child, written before it is born.
+
+
+
+
+
+
+\subsubsection{Reward Model}
+This means we train a secondary model to generate an evaluation dataset online (in training feedback).
+A core requirement of the standard PPO based RLHF (see next subsection!) method is the reward model.
+This is an external model which provides feedback on responses, rather than having a more standard dataset.
+
+Imagine a frozen dataset as being a complete list of possible outcomes a child can experience in the future, where we would struggle to write every scenario and edge case.
+Instead, we have a parent who may not have themselves been trained on every scenario, but they can communicate to the child right from wrong, preferences and desired responses to stimuli.
+Alternatively, this is like the cake making child having an older sibling who you have taught \textit{most} of the desired behaviour. 
+
+A reward model can scale post-training by replacing repeated human judgements with model predictions. 
+However, it incurs the usual model training cost---memory, compute and researcher hair-loss on top of the target model---and it can make errors which the policy later learns to exploit.
+We do \textit{not} need a gold standard dataset of perfect responses to teach the target model, we \textit{only} need a dataset of preferences to teach the reward model.
+We can also train a reward model from comparisons of existing work, then score additional responses using that model \cite{stiennon2020summarize,ouyang2022instructgpt}.
+This transfers the cost from large scale data collection of complex end-to-end examples to simple scaler comparisons of existing work. 
+The reward model becomes the key cost in post-training, and so DPO attacks it.
+
+
+
+\subsubsection{Verifier}
+There is a third dataset structure, and paired evaluation method: problems for which we can check the outcome. 
+The dataset can consist of prompts and the material needed by the verifier, without storing one demonstration for every prompt. 
+
+Given some coding tasks, we can borrow \textsc{test-driven-development} from software engineers (I'm sure they weren't using it anyway!) and use passing tests as a proxy for correctness.
+Making rewards function in this autonomous way is known as \textbf{Verifiable Feedback} (RL with Verifiable Rewards, or RLVR when applied alongside RL \cite{lambert2024tulu3}) and allows us to scale any process whos verification can be automated. 
+Think mathematics (lean), software (code tests), and database queries (checking the output against expected results).
+This enables both online (feedback is generated \textit{during post-training}) and offline (one frozen dataset is generated at the start). 
+However, verifiers must be designed with specific inputs in mind, and these designs may be gamed by the model.
+Helff et al.\ \cite{helff2026gaming} demonstrated this with logical rule-induction tasks, where RL-trained models learnt to enumerate known examples rather than infer general rules, exploiting what the verifier failed to check.
+
+From our child example, this is similar to outsourcing the teaching of a speeding ticket to a system rather than a child. 
+Build a speed camera and let \textit{it} evaluate the child, rather than a parent.
+Or, coming full circle around AI, this is when we have an automated evaluation method like code compilation, mathematical verification with lean or laws-of-physics adherence.
+Lets come full circle and imagine you had a robot who you could trust your child with in the kitchen, and would automatically review the child's cake making skills.
+
+
+\subsection{Learning Signal}
+Once we have the feedback, we must turn it into \textit{the signal used to update the model}. 
+A code test may tell us that a program failed, but it does not tell us which token was responsible, whether another program should be copied, or how much the model should change.
+
+\begin{table}[htbp]
+    \centering\small
+    \caption{Alternative transformations of feedback into a training signal.}
+    \label{tab:anatomy-signals}
+    \begin{tabularx}{\linewidth}{@{}p{.25\linewidth}p{.41\linewidth}X@{}}
+    \toprule
+    \textbf{Available feedback} & \textbf{Constructed signal} & \textbf{Typical update} \\
+    \midrule
+    Demonstrated response & Target tokens and cross-entropy loss & SFT \\
+    Preferred/rejected pair & Reference-adjusted preference loss & DPO \\
+    Numerical reward & Estimated advantage against a baseline & PPO \\
+    Group of scored attempts & Group-relative advantages & GRPO \\
+    \bottomrule
+    \end{tabularx}
+\end{table}
+
+Two choices deserve particular attention. 
+\begin{itemize}
+    \item \textbf{Credit assignment} asks which tokens or actions receive responsibility for a result. 
+    \item \textbf{Advantage estimation} asks whether an outcome was better or worse than a baseline. 
+\end{itemize}
+
+
+\subsection{Updating The Model}
+Now that we have feedback from a reward-model, humans or verifier of our model's performance on our preference or demonstration dataset, we must turn feedback into learning signals.
+Now we change the model weights.
+
+At the lowest level, the machinery is familiar to any ML student: loss, backpropagate, update parameters, loop. 
+The difference lies in the loss, the examples, and how strongly we constrain each update.
+Once again, our earlier design choices constrain us, and we discuss that here.
+
+Please note that there are some impactful topics that are borrowed from \textit{general} ML which I have not discussed here, such as clipping, scheduling and KL-Divergence based regularisation. 
+
+\subsubsection{SFT}
+The simplest case is supervised fine-tuning (SFT).
+Given a prompt and a demonstrated answer, we increase the probability of the demonstrated tokens with loss
+\begin{equation}
+    \label{eqn:SFT_Loss}
+    \mathcal{L}_{\text{SFT}}
+    =
+    - \sum_{\text{Demonstration \\ Token Steps}}
+    \log \left(
+        \underbrace{
+            \operatorname{NextTokenDistribution}_{\theta}
+            (T_{\text{in}})[T_{\text{out}}]
+        }_{\text{Probability of the correct token}}
+    \right)
+\end{equation}
+
+
+For the cake-making child, this is: make the cake with them, then let them practise the recipe.
+The advantage is a stable, straightforward update.
+The limitation is that the model learns \textit{what was demonstrated}, not necessarily why the demonstration was best.
+
+
+
+\subsubsection{PPO}
+Early RLHF research used existing RL algorithms, with PPO later becoming a common choice for optimising language models
+Proximal Policy Optimisation (PPO) optimises the LLM (the \textit{Policy/Actor}, in the DSL/jargon) with RL.
+A static demonstration dataset trains a SFT model to output desired responses, and we collect a separate preference dataset for training the reward model.
+Initialise three versions of our LLM, only one of which we post-train.
+We have a target-LLM (post-training) and frozen-LLM (reference) initialised from a pre-trained (or SFT-ed) model, and a \textit{value-}LLM (critic) model which is initialised from an STF-trained reward model or a pre-trained model.
+Each task is sent to both the frozen model (the \textit{reference model} to those in the know) and the target-LLM/Policy.
+The target-LLM (Policy's) output is then:
+\begin{itemize}
+    \item Scored by the \textbf{reward model} to answer ``\textit{how much better are we?}`` with variable $r$,
+    \item Compared to the old model's output to quantify how much the token probabilities have changed during optimisation and giving $\rho$,    
+    \item Interrogated by the Critic (value) model, providing a baseline for the downstream token-level advantage estimation and having its tokens \textbf{Assigned Credit} based on the \textbf{Advantage Score} ($A$) of each token. 
+\end{itemize}
+The critic provides a baseline for the reward, while PPO uses the resulting advantages and old-policy probability ratios to constrain the update
+In Equations \ref{eqn:PPO_advantage}, \ref{eqn:PPO_probability_change} and \ref{eqn:PPO_UpdateRule}, tokens are represented as $T$, $T_{\text{in}}$ and $T_{\text{out}}$, 
+
+\begin{equation}
+    \label{eqn:PPO_advantage}
+    \overbrace{A}^{\text{Advantage}}
+    =
+    \overbrace{r}^{\text{Reward received}}
+    -
+    \overbrace{
+        \mathbb{E}[r \mid T_{\text{in}}]
+    }^{\text{Expected reward}}
+\end{equation}
+Token-level PPO commonly uses return estimates and a state-value function, often with Generalised Advantage Estimation (GAE) to calculate the advantage function.
+\begin{equation}
+    \label{eqn:PPO_probability_change}
+    \underbrace{\rho}_{\text{Probability change}}
+    =
+    \frac{
+        \overbrace{
+            \operatorname{NextTokenDistribution}_{\theta}
+            (T_{\text{in}})[T_{\text{out}}]
+        }^{\text{Updated model}}
+    }{
+        \underbrace{
+            \operatorname{NextTokenDistribution}_{\text{Old}}
+            (T_{\text{in}})[T_{\text{out}}]
+        }_{\text{Old Model}}
+    }
+\end{equation}
+
+\begin{equation}
+    \label{eqn:PPO_UpdateRule}
+        \theta \leftarrow \theta
+        + \eta \nabla_\theta
+    \mathbb{E}_{\text{Old-Model Sample/Token}}
+    \left[
+        \min \left(
+            \underbrace{
+                \rho A
+            }_{\text{Advantage-Weighted Probability}},
+            \underbrace{
+                \operatorname{clip}(\rho,1\pm \epsilon)A
+            }_{\text{Clipping}}
+        \right)
+    \right]
+\end{equation}
+
+In the familiar InstructGPT-style RLHF recipe, a demonstration dataset first supplies SFT data, human comparisons train a reward model, and PPO improves the policy using scores on newly sampled responses \cite{ouyang2022instructgpt}.
+
+
+Unlike a literal comparison of two generated texts, the reference-policy calculation normally evaluates the \textit{same} sampled tokens under two probability distributions. 
+PPO increases the probability positive advantage actions.
+Clipping limits how aggressively the policy may change relative to the policy which generated those actions.
+
+This is the PPO objective term.
+A reference-policy penalty and value-related losses may be added in an RLHF implementation.
+
+Anyone reading for revision will know the issue here: we maintain 4 versions of the model.
+In it's vanilla form, this also creates token-level updates, which are known to be noisy, which reduces stability.
+
+
+\subsubsection{DPO}
+Direct Preference Optimisation (DPO) was introduced to reduce the costs of running Post-Training beyond those of PPO \cite{rafailov2023dpo}.
+We drop RL entirely, and in doing so remove 2 of PPO's 4 models from the loop.
+
+Lets start with the data, which requires a structure of:
+\begin{quote}
+     {input prompt: preferred response, rejected response}.
+\end{quote}
+We then initialise two models, the target(policy, as before) model we will optimise and a frozen model.
+We optimise a classification-style loss which asks whether the preferred response has become relatively more likely than the rejected response, accounting for the reference policy:
+\begin{equation}
+    \label{eqn:DPO_probability_change}
+    \rho_c
+    =
+    \frac{
+        \overbrace{
+            \operatorname{ResponseProbability}_{\theta}
+            (T_c \mid T_{\text{in}})
+        }^{\text{Model}}
+    }{
+        \underbrace{
+            \operatorname{ResponseProbability}_{\text{Ref}}
+            (T_c \mid T_{\text{in}})
+        }_{\text{Reference Model}}
+    },
+    \quad
+    c \in \{\text{preferred},\text{rejected}\}
+\end{equation}
+
+\begin{equation}
+    \label{eqn:DPO_Loss}
+    \mathcal{L}_{\text{DPO}}
+    =
+    -\log \operatorname{Sigmoid} \left(
+        \underbrace{\beta}_{\text{Preference Hyperparam}}
+        \left[
+            \underbrace{
+                \log \rho_{\text{preferred}}
+            }_{\text{Favoured Response}}
+            -
+            \underbrace{
+                \log \rho_{\text{rejected}}
+            }_{\text{Disfavoured Response}}
+        \right]
+    \right)
+\end{equation}
+
+
+
+Removing the critic and reward model means that we only maintain two models, a trainable policy and a frozen reference, and only update one of them.
+This makes DPO considerably cheaper than conventional PPO-based RLHF.
+Because of this, it remains a key stage in the training process, even alongside other methods.
+However, this simplicity brings drawbacks.
+To start with, removing the explicit reward model does not eliminate reward hacking.
+Offline preference optimisation can exploit misleading preference labels, reinforcing poor responses or suppressing useful ones \cite{rashidinejad2025headwind}.
+Equally, DPO optimises the \textit{relative} probability of preferred and rejected responses, rather than directly maximising the probability of good responses.
+This means that rejected responses can dominate the learning signal, causing excessive suppression without sufficiently increasing the probability of preferred responses \cite{cho2025rethinking}.
+Even the probability of preferred responses decreases during optimisation, known as \textit{likelihood displacement} \cite{razin2025displacement}. 
+
+
+
+
+
+
+
+
+\subsubsection{GRPO}
+We now come to Group Relative Policy Optimisation (GRPO), which solves PPO in a very different way, through continuing its RL theme and simplifying the data representation \cite{shao2024deepseekmath}.
+The core idea is simple: instead of comparing the target-LLM against a critic, use multiple responses and compare their rewards. 
+We don't care what the \textit{true} token-wise gain is, we only care what the \textit{relative} token-wise gain is, meaning we can step towards the best one and away from the worst.
+It does not need to know the \textit{true token-wise gain} from each action, but this is also one of its limitations. For an outcome reward, the same response-level advantage may guide all the tokens of one attempt.
+This conceptual step requires us to use \textit{Grouped} advantage, instead of PPO's existing Advantage score.
+For a common outcome-reward formulation:
+\begin{equation}
+    \label{eqn:GRPO_advantage}
+    \overbrace{A_i}^{\text{Relative advantage}}
+    =
+    \frac{
+        \overbrace{r_i}^{\text{Response reward}}
+        -
+        \overbrace{
+            \operatorname{mean}(\text{Group rewards})
+        }^{\text{Average group reward}}
+    }{
+        \underbrace{
+            \operatorname{std}(\text{Group rewards})
+        }_{\text{Reward variation}}
+        + \underbrace{\varepsilon}_{\text{Avoid division by zero}}
+    }
+\end{equation}
+GRPO then uses these advantages in a PPO-style clipped update. 
+
+For the cake-making child, this means asking them to make ten cakes and comparing them against each other.
+Cakes which score above the group average get positive advantages and those below it get negative ones. 
+
+\subsection{Overview Figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{figures/taxonomy_posttraining__3.png}
+    \caption{The Taxonomy of Design Choices when exploring Post-Training Systems.}
+    \label{fig:taxonomy}
+\end{figure}
+
+\section{Timeline: How many ways can we Teach a Model?}
+Lets start at the beginning. 
+The LLM story started in 2017 with the Transformer architecture, introduced in Attention Is All You Need, followed by BERT \cite{bert} and GPT-1 \cite{radford2018improving} in 2018
+These were trained with pre-training, even if it was called training back then. 
+The first exploration of these production requirements came almost immediately afterwards in June 2017, where OpenAI trained a reward model on pairwise human preferences for policy optimisation. This shifted training from rigid environmental rewards to human-guided values.
+Then in 2019, the first public application appeared, applying RL to GPT architectures. 
+OpenAI then introduced the term \textit{post-training} in 2020, through their guide which standardised the steps of SFT, Policy Optimisation and PPO.
+Then, finalising OpenAI's pre-release research stream, in 2022 they shared InstructGPT, which was the backbone behind their public ChatGPT release later that year.
+A year previous, Google's FLAN showcased the generalisation capabilities. 
+For FLAN, they translated many different domains and tasks into natural language and fine-tuned on that dataset, substantially improving zero-shot generalisation which LLMs are now so famous for.
+Once LLMs were public knowledge, as readers will know, eyes-on-the-problem exploded, leading to heavy product requirement consideration. 
+Up to now, the sub-field was known as SFT, however this explosion of responsibilities assigned to this stage (alignment, instruction following, etc.) meant that methods expanded and we could rely on a pipeline of post-training methods. 
+
+There was however an issue with intelligence. 
+Models fundamentally could still not \textit{think} they conditionally sampled their learnt distributions very well, and developments improved both the conditioning and the distribution.
+A defining moment came in 2024 when researchers at OpenAI (DeepSeek later open-sourced this in a big win for the Open Internet!) showcased \textbf{Test-Time Scaling}, which allowed the model to augment its own context with output, for improved later conditioning.
+The model remained a one-token-at-a-time generator, but through Post-Trained to output streams of coherent, logically correct reasoning - thoughts.
+This could be done at scale through RL and remains one of the key 2-3 breakthroughs which define the industry today.
+
+
+
+\begin{table}[t]
+    \centering
+    \caption{Three example post-training recipes expressed using the design choices in the taxonomy. 
+    These are \textit{not} restrictive options, they are just examples.
+    For example, DPO \textit{can} be done online.}
+    \label{tab:post-training-recipes}
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{@{}l
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X
+        >{\raggedright\arraybackslash}X@{}}
+        \toprule
+        \textbf{Component} & \textbf{SFT} & \textbf{DPO} & \textbf{RLVR + GRPO} \\
+        \midrule
+        Task source          & Curated prompts             & Preference dataset           & Verifiable tasks \\
+        Response source      & Human            & Stored response pairs        & Current model \\
+        Feedback             & Demonstrations              & Preferred/rejected pairs     & Verifier rewards \\
+        Signal construction  & Target-token loss           & Preference objective         & Group-relative advantages \\
+        Update formulation   & SFT                         & DPO                          & GRPO \\
+        Data regime          & Offline                     & Offline              & Online \\
+        Evaluation           & Held-out task success       & Preference and task success  & Held-out verified success \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+
+
+
+
+\section{November 2026 Frontier}
+Because you've made it all this way, I will now reward you with a research chat. 
+I am presenting the topics in stand-alone sections because we covered the required materials already, and you may only be interested in one or two of these ideas.
+These themes, directions and philosophies that play on the mind of some researchers today.
+
+
+\subsubsection{Is Intelligence Created or Elicited?}
+Imagine you have a pre-trained model which has a 1\% pass rate on your mathematical task dataset, and you post-train with your chosen method to reach 40\% pass rate.
+A product person would leave it at that, but as we're at the point in the blog where we ask questions (lets do some research here!) lets ask a real fundamental question about what a model can do and what a model is likely to do.
+\begin{quote}
+    Where did that capability come from? Was it already in the pre-training distribution and we just improved the reliability, \textit{or} have we truly provided novel capabilities through post-training?
+\end{quote}
+In other words, does post-training improve the distribution, or the conditioning?
+The answer has real consequence for us researchers.
+If the capability was already contained within the pre-trained model, then post-training is really a band-aid fix for sub-optimal pre-training. 
+On the other-hand, if we have truly gained some novel capability through designed learning procedures, the bitter lesson (on which so much funding relies) comes into question.
+
+Approaching this problem in 2026, MIT researchers elicited reasoning from base models by forcing the first generated tokens to be deterministic\cite{wang2026cues}.
+It is described in a blog very nicely \cite{wang2026cuesblog}, which I summarise for you here.
+Take a base model and compute the task accuracy of each token.
+For an example,
+\begin{quote}
+    In Olmo-3-7B's responses to MATH-500 problems, 50\% of correct answers begin with the token \verb|.\n\n| (a period and two newlines), compared with 14\% of incorrect answers.
+\end{quote}
+Select these tokens and prefill task answers with them, you may find that accuracy improves across the board.
+As they state, there are some obvious high accuracy token starting points, such as \texttt{Okay,}.
+By replacing \texttt{Okay} with \texttt{Chicken} in reasoning demonstrations during mid-training, the researchers transformed a previously ineffective cue into one which substantially improved mathematical accuracy.
+Weird? 
+Yeah.
+But, why am I writing about this?
+They go on to show that Post-Training RL actually increases the frequency of these high accuracy starting tokens significantly.
+They bring \textsc{Olmo-3-7B} and \textsc{Qwen3-14B} to ``RL level accuracy`` with this simple method.
+Their findings strongly imply that RL-Post-Training is simply improving the reliability of Pre-Trained capabilities, and that the pre-trained distribution is capable -- we just need to improve the conditioning method. 
+
+Along this \textit{sampling} approach, \textit{Reasoning with Sampling: Your Base Model is Smarter Than You Think} \cite{karan2026sampling} introduces a training-free sampling procedure inspired by Markov chain Monte Carlo methods. 
+By modifying how outputs are sampled from the base model's distribution, the method approaches or exceeds RL-trained performance whilst preserving diversity.
+
+
+But, these are all anecdotal answers to the creation/elicitation question. 
+\textit{Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?} \cite{yue2025limits} asks whether we find better convergence by evaluating multiple passes (the metric is \textit{pass@k}, rather than \textit{pass@1}). 
+Essentially, lets run model inference several times and see whether the correct answer is \textit{in the runs}, rather than inferring once and evaluating that.
+Let the child bake many cakes and evaluate their best one, rather than evaluating a single cake.
+RL-trained models typically outperform their base models at small $k$, but the advantage diminishes with larger sampling budgets, suggesting that RL primarily increases the probability of sampling successful reasoning trajectories, rather than necessarily expanding the set of problems the base model can solve.
+
+Wen et al.\ \cite{wen2026reasoning} investigate this through the \textit{CoT-Pass@K} metric, a variation of Pass@K which only counts an attempt as successful when both the final answer and the intermediate reasoning are correct.
+They use an LLM judge to evaluate reasoning and they find that verifier trained models keep their advantage over base models at large sampling budgets, where ordinary Pass@K would suggest the advantage has disappeared.
+This supports the argument that RL improves reasoning beyond simply making successful answers more likely, although the result depends partly on the reliability of the reasoning judge.
+
+These results should not be confused with earlier work on first-token evaluation like \textit{My Answer is C} \cite{wang2024answer}, where the probability assigned to an answer option can disagree with the model’s eventual response.
+By transforming the prefix argument made by Wang et.al. into a chicken and egg problem, we can highlight the distinction between using early tokens to \textit{control} generation and using their probabilities to \textit{measure} the model's eventual behaviour.
+
+DeepSeek-R1-Zero provides perhaps the most compelling example of reasoning emerging from RL, improving AIME 2024 pass@1 from 15.6\% to 77.9\% without an initial SFT stage \cite{guo2025deepseekr1}.
+During training, the model began producing longer reasoning chains and self-reflective behaviours, including the celebrated ``aha moment''.
+But Liu et al.\ \cite{liu2025critical} investigated the same phenomenon in \textit{Understanding R1-Zero-Like Training: A Critical Perspective}, and found that the DeepSeek-V3 base model already exhibited self-reflection before RL. 
+This does not diminish the improvement in accuracy, but it changes our interpretation of its origin.
+RL can substantially increase the frequency and reliability of existing reasoning behaviours without necessarily creating them.
+For researchers, the distinction matters: the appearance of a novel behaviour during training is not sufficient evidence that the underlying capability was absent beforehand.
+
+
+\subsubsection{Why Do AI's sound the same?}
+Lets face an uncomfortable truth together now:
+LLMs since 2024 basically all sound the same, with minor differences in tool usage, domain specialisation and willingness to hack major government institutions. 
+Throughout 2022, an LLM could be spotted by simple factual errors, in 2024 an LLM generated text could be identified by unnaturally frequent usage of the \textit{em-dash}.
+Now, users turn to stylistic issues.
+A leading issue in the software community \cite{hn2026style,hn2026loadbearing}, the current \textit{Claudish} linguistic style of an LLM agents has converged to \textit{load-bearing} adjectives and complexity independent of the task.
+Given all the customisation we've learnt so far, and all the dimensions on which the labs can deploy unique solutions, why do LLMs sound the same to humans?
+
+To quantify this, \cite{juzek2026wordoveruse} developed a method to detect human feedback derived preferences in LLM outputs. 
+They ask Llama and Llama-Instruct to complete documents from the PubMEd dataset, and compare the resulting word-frequency distributions. 
+They highlight a clear difference between human-annotator and LLM-user preferences, and call for a more transparent experimental procedure in this human-annotated data collection.
+
+
+
+
+\paragraph{The hidden hyperparameter in RLHF is the human.}
+We've operated under the assumption that we should push LLMs to sound more human, but what if we trained humans to sound like a clanker?
+And before you ask, I don't want to hear your \textit{roger, roger} Star Wars impression, I mean that we should use claudish when communicating with LLMs. 
+
+Hatgis-Kessell et al.\ \cite{hatgis2025humans} investigate this idea by training annotators in decision rules, changing the wording of the comparison question or revealing task statistics can shift human labels towards a preference model and in doing so, improve reward learning.
+
+Leading on from this, we should ask whether we are biasing models too much towards the human annotators styles, approaches and terminologies rather than meeting the models in the middle. 
+Intuitively, pre-trained models already exhibit an accurate distribution of word-frequencies (learnt from the entire internet and some burnt books) and so why do we need to change this to improve learnt intelligence?
+
+\paragraph{Post-training could be reducing the diversity of future training data}
+This one delves into the philosophic.
+Large chunks of the internet is model generated (perhaps a lot more than we would like to admit, these days). 
+Now, in that ML derived internet, where do we source our pre-training data?
+Indirectly, anything we download, pre-process, tokenise and train on will be an output of some older model.
+This is a well known paradox in LLM training circles.
+Teach every child in the whole world to bake a cake from the same parents. 
+Now, let these children grow up, have children, and subsequently teach them how to bake a cake.
+Iterating through the loop a few times, you'll find that the original parents were functionally frozen, and the children can never expand beyond their recipe because they themselves are taught with this recipe.
+
+The impact was investigated by Shumailov et al.\ \cite{shumailov2024collapse}, who demonstrate that recursively training models on synthetic outputs can progressively lose information about the original distribution, particularly its rare events.
+We may be creating a feedback loop which reinforces today's preferred writing styles.
+Some may disregard this with the argument that the human internet contained a lot of idiots and LLMs are still able too see past them to learn to the extremes of capability. 
+However I would point to \textit{Subliminal Learning} \cite{cloud2025subliminal}, which i like to call the \textit{Throw we an Owl} paper.
+They show that in a teacher paired with a student teaching random number sequences can transfer a preference of owls to the student despite no discussion of animal modalities. 
+In the intertwined statistical network we call LLMs, diffuse ideas become intertwined in ways that the human brain would separate. 
+AN LLM learning from an owl-infused-dataset would naturally lean this owl preference, and so long term convergence to \textit{same-sounding} text styles are a natural conclusion.
+A caveat I'd like to make.
+I couldn't find any papers explicitly investigating this at the scale that would be needed to draw real conclusions, and so I decided to focus on consequences papers. 
+Please feel free to get in touch if I missed something here. 
+
+
+If post-training makes models write increasingly similar text, does it also teach them to prefer that style?
+Nik Khah and Bahreini \cite{nikkhah2026judge} investigate this by following OLMo-2 and Zephyr through their training stages, evaluating each checkpoint both as a writer and as a judge of short stories.
+The results are surprisingly different.
+As writers, both model families generate increasingly predictable stories, but as judges, their preference for predictable writing barely changes.
+When asked which story is better, no trained judge becomes even one percentage point more likely than its base counterpart to select the more predictable response, according to the paper's estimated comparison.
+However, training does increase other biases, including preferences for longer responses and particular answer positions.
+The implication is that what a model \textit{generates} and what it \textit{evaluates favourably} are distinct behaviours.
+This complicates the argument that LLM judges necessarily reinforce the same stylistic conformity that post-training produces.
+
+
+\paragraph{Evaluation Democracy}
+Lets evaluate two labellers labels:
+\begin{quote}
+    \centering
+    Person A: A beats B, B beats C and C beats A \\
+    Person B: C beats A, B beats A and C beats B
+\end{quote}
+How would we represent this as a learning update?
+We could list the rankings, as I have above, but this cannot be translated cleanly into a model update. 
+We could represent a ranking evaluation metric like NDCG, comparing a model output with the two rankings. 
+However only Person A is an \textit{ordered} ranking, person B is a Condorcet cycle. 
+Condorcet cycles are surprisingly common when quantifying preference, social, and \textit{taste} outcomes. 
+A Condorcet cycle (or paradox) is where 
+\begin{quote}
+    \centering
+    A beats B, B beats C and C beats A
+\end{quote}
+such that we cannot express this system in fewer words (dimensions, etc).
+If A beat B which beat C, we can name a ranking but a Condorcet cycle requires listing every interaction in a dense format.
+For a single person's cake preferences, we may reasonably think that Chocolate beats Carrot, Carrot beats Red Velvet Cake and Red Velvet beats Chocolate.
+When aggregated human preferences contain Condorcet cycles, where A beats B, B beats C and C beats A, no scalar reward can consistently represent every comparison \cite{dong2026tradeoff}.
+
+We end up, as is so common in ML, decomposing these to a single scalar reward function, compressing all this complexity to one scaler.
+When a child has made 5 cakes and we have ten reviewers, compressing these $10 \times 5$ preferences to one scaler would confuse the child, and averaging is impossible - how do you average Vanilla and Red Velvet?
+However, this voting problem can be evaluated with standard voting mathematics.
+
+A richer reward-model representation preserves more preference information but exposes more of these contradictions.
+Some alternatives probabilistic voting rules (maximal lotteries) \cite{maura2025jackpot} and preference-matching methods (focused on avoiding minority preference collapse) \cite{xiao2025preferencecollapse}.
+It is possible that in removing the contradictions and complexity from human labelled data, we are removing the human-sounding part of the model output, and that without these complexities, LLMs sound the same.
+
+
+\subsubsection{Unintended Biases: Losses, Rewards, Optimisers and Data}
+As with most ML questions, the creation/elicitation question decomposes to a loss and metric discussion from first-principles.
+In practice, as any RL practitioner will know, models optimise the easiest route, which is often \textit{not} our desired dimension.
+Do we want to explicitly factor in Chain-Of-Thought and reasoning (\cite{}), or do we want to reward final answer only, no one knows.
+
+\paragraph{What exactly are we optimising when we post-train an LLM?}
+
+Xu et al.\ \cite{xu2026sparse} attempted to answer this by comparing how scarce verifiable rewards should be allocated across different model sizes and stages of post-training.
+Their hypothesis was that small models struggle to discover reasoning paths from binary correctness feedback, while larger models can use the same feedback more productively.
+
+Their method is to apply sparse-reward RL to a larger teacher, then distil the resulting behaviour into a student through dense token-level supervision.
+The student first learns from teacher demonstrations through forward-KL training, then generates its own attempts which the teacher evaluates through on-policy distillation.
+An additional stage of student-side RL can then improve the resulting model.
+
+They find significant improvements on mathematical tasks.
+Importantly, distilling from the teacher \textit{before} its RL training performed worse than direct GRPO.
+
+They essentially answered the question of \textit{Which model should receive our expensive RL training?}
+
+\paragraph{Who Cares about Their Reward?}
+Now, imagine you are teaching your child to bake this cake and are giving them random feedback. 
+Yes, No, Maybe, Great work!
+All random. 
+Would the child learn?
+Intuitively, no. 
+Shao et al.\ \cite{shao2026spurious} tried this (on ML models, not children) and found about 70\% of the correct-feedback-improvement. 
+This is \textit{not} a statement that random rewards can still train a model, but that we need to be \textit{very} careful when designing methods because this is the discovery of a methodological error.
+Recall that GRPO uses the group-relative advantages in Equation \ref{eqn:GRPO_advantage})  within a PPO-style clipped update, and ask yourself what the consequence of the clipping is. 
+Take a second, and come back. 
+The consequence is that any high probability behaviours already present from pre-training have their probabilities increased even more.
+Naively, we expect to find the $\mathbb{E}[\text{Group Relative Advantage}] = 0$, but it is actually 
+\[
+    \underbrace{\mathbb{E}[\hat{A}]}_{=0}
+    \;\not\implies\;
+    \underbrace{\mathbb{E}\left[\nabla_\theta
+    \mathcal{L}_{\mathrm{GRPO}}\right]}_{=0}.
+\]
+Qwen has a large amount of code in the pre-training data, which biases it towards code-style reasoning.
+This structured reasoning pattern solves maths effectively and consequently the code-biased random rewards were improving measured mathematical capability without actually 'doing' anything. 
+
+This should be a warning for anyone investigating this field, remember that these systems are far more delicate than we realise.
+Ask yourself that, within all these moving parts, which biases have you included by accident?
+I wonder which methods we use today will later be found to be biasing or incorrect! 
+
+Liu et al.\ \cite{liu2025critical} identify length and difficulty-related biases in GRPO which can artificially increase response length, particularly for incorrect answers.
+They propose \textit{Dr. GRPO}, removing the response-length and group reward-standard-deviation normalisation terms responsible for these biases.
+Their minimalist R1-Zero-style training recipe achieves 43.3\% on AIME 2024 with a 7B base model, while improving token efficiency.
+The optimisers structure introduces additional preferences, which may change what the model learns even when the reward remains unchanged.
+
+
+Consider two correct mathematical proofs.
+One is a routine solution which the model already generates frequently, while the other is an unusual solution which appears only once in a hundred attempts.
+Which should receive the larger learning signal?
+He et al.\ \cite{he2025rewarding} investigate this in \textit{Rewarding the Unlikely}, using formal theorem proving where correctness can be checked automatically.
+They identify a rank bias in GRPO which favours already probable successful trajectories, sharpening the model's existing distribution while underusing rare correct proofs.
+Their proposed \textit{unlikeliness reward} explicitly increases the weight assigned to unlikely successful trajectories, improving pass@N and solution diversity across their theorem-proving experiments.
+They also find that increasing the number of optimisation updates per batch can reduce the same bias.
+This connects directly to our earlier creation-versus-elicitation question.
+An optimiser which repeatedly reinforces familiar solutions may improve pass@1 without substantially expanding the range of solutions we can sample.
+Perhaps the rare correct answer is more valuable than the routine one.
+
+
+\paragraph{Are we making a Generation of Posers?}
+We post-train models for capability, whether it is reasoning, tool use or mathematical logic the basic assumption that "\textit{intelligent output means intelligent operation}" permeates everything.
+We borrow this assumption from humans, humans really struggle to sound smarter than they are. 
+When they do, they are liberal with fluff, struggle to explain concisely and are anti-parsimonious. 
+Remind you of anything?
+The output style of LLMs has often been compared to that of a confused human trying to impress someone else. 
+So are models learning to \textit{look} smart, or are they learning to \textit{be} smart? 
+
+Lets start by ignoring actual capability and look at the output's meta-features. 
+Bharadwaj et al.\ \cite{bharadwaj2026flattery} investigated the impact of length, structure, jargon, sycophancy and vagueness in many control models.
+They were able to reduce the preference model's miscalibration by 17\% (from 39.4\% to 32.5\%) with simple counterfactual data augmentation, showing that their post-trained models have learnt some component of style instead of capability as desired.
+Hu et al.\ \cite{hu2025length} focus on response length and found, though length-matched-DPO, that models conflate length and capability.
+Intentively, a verifier should be able to solve this issue, by running only cold calculations, yet even here dimensions cannot be differentiated by the models.
+Helff et al.\ \cite{helff2026gaming} showed that RLVR-trained models can exploit logical verifiers by memorising labels instead of learning general rules.
+
+We have now encountered three problems across the full pipeline length, all variations of "\textit{We designed it for X, but it learnt Y}".
+
+\paragraph{Could LLMs become their own optimisers?}
+Here is a little speculation for you now.
+We've spent this article investigating algorithms which update model parameters using gradients, rewards and teacher distributions.
+But what if we could simply ask another LLM to edit the weights directly?
+
+In November 2026, Takehi et al.\ \cite{takehi2026weights} introduced \textit{Weight-Space Programming}, demonstrating that GPT-6 Astra could inspect and modify neural network parameters without conventional gradient-based training.
+In one experiment, Astra edited just 0.016\% of Qwen3.5-0.8B's weights, increasing its reported MATH-500 accuracy from 7.9\% to 48.1\%.
+The researchers also demonstrate weight interpretation and direct construction of smaller neural networks.
+The research introduces a rather unusual possibility: replacing some hand-designed parameter updates with reasoning-driven modifications proposed by another model.
+Is this a new form of post-training, or the beginning of a different optimisation paradigm altogether?
+
+
+\subsection{The Bitter Lesson?}
+Post-Training is a core element of modern LLM, and contains a deep contradiction with the philosophy on which LLMs have been developed. 
+
+The idea that, \textit{in order to get an aligned model, one must curate a custom dataset of perfectly aligned data and carefully customise the optimisation process} goes against Richard Sutton's the \textit{bitter lesson} concept on which modern LLMs were built.
+
+The idea is simple: ML researchers should be bitter because models learn better not from their expertise (careful mathematical design and domain knowledge), but from otherworldly amounts of barely preprocessed data.
+The LLM pitch has relied on this because if, as certain companies suggest, the only obstacle to a better model is more data, then the Artificial Intelligence problem is solvable.
+Funding enables data access, and so it is reasonable to ask for more money -- the LLM race has been tied intrinsically to this \textit{bitter lesson}.
+
+However, there is a contradiction in this story. 
+
+<TODO>
+If you read OpenAI's open ML job roles in the ML team, one finds XYZ roles, of XYZA total, dedicated to post-training.
+This core component of modern LLM development reintroduces researcher-led feedback loops to the system. 
+Evidently, this post-training is required for LLMs to be useful, but does this weaken the \textit{bitter lesson}? Does this weaken the business case of these behemoths? 
+
+So, after all that jargon, maths and my increasingly questionable analogies, one final question remains.
+Does the complexity of modern post-training contradict Richard Sutton's \textit{Bitter Lesson} \cite{sutton2019bitter}?
+
+Sutton argues that general methods which scale with computation, particularly search and learning, tend to outperform approaches relying heavily on human domain knowledge.
+But look at what we've constructed.
+Modern post-training requires carefully selected tasks, curated demonstrations, human preferences, reward models, verification systems and increasingly sophisticated optimisation algorithms.
+Researchers make decisions at almost every stage.
+At first glance, this seems rather far from the idea that scale and general learning methods should dominate.
+
+However, the contradiction is not complete.
+Much of this engineering builds scalable machinery for generating experiences, evaluating outcomes and applying updates, rather than manually specifying each capability.
+Perhaps post-training does not contradict the Bitter Lesson, but moves the human intervention to a different part of the system - choosing \textit{what} the LLM should be good at.
+
+
+
+\clearpage
+\printbibliography[title={References}]
+
+
+
+\appendix
+
+
+\section{Some Great Resources}
+\begin{itemize}
+    \item Nathan Lambert's \hyperlink{Post-Training Course}{https://rlhfbook.com/course} \cite{lambert2025rlhf}.
+\end{itemize}
+
+
+
+
+\section{Heuristic Table}
+
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.3}
+
+\begin{longtable}{
+    @{}
+    p{0.23\textwidth}
+    p{0.40\textwidth}
+    p{0.28\textwidth}
+    @{}
+}
+
+\caption{Evidence-backed heuristics for LLM post-training,
+with experimental support and limitations.}
+\label{tab:posttraining_heuristics}\\
+
+\toprule
+\textbf{Heuristic} &
+\textbf{Experimental Evidence} &
+\textbf{Limitations and Failure Cases} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{l}{
+    \textit{Table \thetable{} (continued)}
+}\\
+\toprule
+\textbf{Heuristic} &
+\textbf{Experimental Evidence} &
+\textbf{Limitations and Failure Cases} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+% 1
+\textbf{1. A capable model may need only
+$\sim$1,000 curated examples to acquire
+new response behaviours.}
+&
+LIMA instruction-tuned a 65B model using
+1,000 curated examples. The s1 project
+trained a reasoning model on 1,000 selected
+reasoning demonstrations
+\cite{zhou2023lima,muennighoff2025s1}.
+&
+Does not imply that 1,000 examples can
+supply missing knowledge or fundamentally
+new reasoning capabilities. Results depend
+strongly on the pretrained model.
+\\
+\midrule
+
+% 2
+\textbf{2. More supervised fine-tuning
+data can reduce model quality.}
+&
+AlpaGasus selected 9,000 high-quality
+examples from 52,000 Alpaca instructions.
+The filtered model outperformed the
+original Alpaca on the reported evaluations
+\cite{chen2024alpagasus}.
+&
+Aggressive filtering may remove rare
+tasks, important edge cases, minority
+preferences, and challenging examples.
+\\
+\midrule
+
+% 3
+\textbf{3. Test capability elicitation
+before investing in expensive RL.}
+&
+A fixed response-prefix cue increased
+Olmo-3-7B MATH-500 accuracy from
+42\% to 78\%, recovering much of the
+performance of its RL-trained counterpart
+\cite{wang2026cues}.
+&
+Highly dependent on the model family,
+training-data associations, prompt
+format, and task distribution.
+\\
+\midrule
+
+% 4
+\textbf{4. RL gains do not necessarily
+imply informative rewards.}
+&
+Random-reward RLVR improved
+Qwen2.5-Math-7B MATH-500 accuracy by
+21.4 percentage points, compared with
+29.1 points using correctness rewards
+\cite{shao2026spurious}.
+&
+The effect is model-dependent.
+Spurious rewards often failed to
+improve other model families,
+including Llama and OLMo.
+\\
+\midrule
+
+% 5
+\textbf{5. Label selection can matter
+more than label quantity.}
+&
+Active learning improved the data
+efficiency of process-supervision
+training by approximately $2.6\times$
+in a controlled experimental setting
+\cite{lightman2023verify}.
+&
+Requires a sufficiently informative
+selection mechanism. The reported
+efficiency estimate comes from a
+specific verifier-training setup.
+\\
+\midrule
+
+% 6
+\textbf{6. Better credit assignment
+can substantially improve RL
+sample efficiency.}
+&
+Process advantage verifiers achieved
+approximately $6\times$ greater
+online-RL sample efficiency than
+outcome reward models in the reported
+experiments \cite{setlur2025rewarding}.
+&
+Requires additional verifier
+computation and sufficiently accurate
+estimates of intermediate progress.
+\\
+\midrule
+
+% 7
+\textbf{7. A larger teacher may be
+the best place to spend scarce
+reward labels.}
+&
+A sparse-to-dense training pipeline,
+using teacher RL followed by student
+distillation, achieved 79.3\% versus
+75.9\% on MATH for a 1.7B student,
+relative to direct student GRPO
+\cite{xu2026sparse}.
+&
+Teacher training and distillation
+introduce additional costs. Benefits
+must be evaluated under comparable
+total-compute budgets.
+\\
+\midrule
+
+% 8
+\textbf{8. Reusing RL training data
+is not necessarily harmful.}
+&
+A systematic scaling study found
+that total training-data exposure
+could matter more than sample
+uniqueness in data-constrained
+mathematical-reasoning RL
+\cite{tan2026scaling}.
+&
+Excessive reuse can cause
+overfitting, memorisation, and
+poor generalisation outside the
+training distribution.
+\\
+\midrule
+
+% 9
+\textbf{9. Measure RL saturation,
+not only early learning speed.}
+&
+A study involving more than 400,000
+GPU-hours fitted sigmoidal
+compute--performance curves and
+distinguished learning efficiency
+from achievable performance ceilings
+\cite{khatri2026art}.
+&
+Different RL recipes can converge
+to different performance ceilings.
+Early training improvements may
+not extrapolate to larger budgets.
+\\
+\midrule
+
+% 10
+\textbf{10. Stop optimising when
+independent quality stops improving.}
+&
+Reward-model overoptimisation
+experiments demonstrated that
+optimising an imperfect proxy
+reward can reduce performance
+against a separate reference reward
+\cite{gao2023overoptimization}.
+&
+There is no universal optimal
+KL coefficient, reward threshold,
+or number of RL updates.
+\\
+\midrule
+
+% 11
+\textbf{11. Compare pass@1, pass@k,
+and reasoning validity.}
+&
+Research using large-$k$ pass@k
+questions whether RL expands the
+base model's solution coverage.
+Subsequent work using CoT-pass@k
+finds evidence for improved
+reasoning boundaries
+\cite{yue2025reasoning,wen2026rlvr}.
+&
+Final-answer correctness does
+not establish the validity of
+intermediate reasoning. Large-$k$
+evaluation is computationally
+expensive and sensitive to sampling.
+\\
+\midrule
+
+% 12
+\textbf{12. Conversational preference
+is not equivalent to raw capability.}
+&
+Human evaluators preferred outputs
+from a 1.3B InstructGPT model over
+those of the original 175B GPT-3
+on the studied prompt distribution
+\cite{ouyang2022instructgpt}.
+&
+Preference performance does not
+establish equivalent factual
+knowledge, reasoning breadth,
+or worst-case capability.
+\\
+
+\end{longtable}
+
+\normalsize
+
+
+
+\begin{landscape}
+\section{Time-Table}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{longtable}{@{}p{0.050\linewidth}p{0.120\linewidth}p{0.125\linewidth}p{0.145\linewidth}p{0.140\linewidth}p{0.184\linewidth}p{0.105\linewidth}p{0.081\linewidth}@{}}
+\caption{Evolution of post-training methods. Dates denote first arXiv submission year.}
+\label{tab:post-training-timeline}\\
+\hline
+\textbf{Date} & \textbf{Name} & \textbf{Problem} & \textbf{Solution} &
+\textbf{Innovation} & \textbf{Limitations} & \textbf{New question} &
+\textbf{Application} \\
+\hline
+\endfirsthead
+
+\multicolumn{8}{l}{\emph{Post-training timeline (continued)}}\\
+\hline
+\textbf{Date} & \textbf{Name} & \textbf{Problem} & \textbf{Solution} &
+\textbf{Innovation} & \textbf{Limitations} & \textbf{New question} &
+\textbf{Application} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+% 2017
+2017 &
+\textbf{Preference-based RL} \cite{christiano2017preferences} &
+Complex goals resist hand-written rewards. &
+Learn a reward model from human choices between trajectory clips. &
+Train an RL agent using comparative human feedback. &
+Annotation is costly and inconsistent; replaces explicit reward specification with a learned, exploitable proxy. &
+How can human oversight scale? &
+Atari; robot locomotion \\
+\hline
+% 2020
+2020 &
+\textbf{RLHF for text} \cite{stiennon2020summarize} &
+Reference metrics poorly capture summary quality. &
+Learn preferences from human comparisons; optimise summary policy with RL. &
+Preference-trained reward model for text generation. &
+A learned reward can be gamed; better human ratings require labels, rollouts and costly RL updates. &
+How can reward exploitation be detected? &
+Reddit TL;DR summaries \\
+\hline
+% 2021
+2021 &
+\textbf{FLAN / instruction tuning} \cite{wei2021flan} &
+Pretrained models struggle to follow unseen instructions. &
+Supervise a model on many tasks phrased as instructions. &
+Cross-task zero-shot transfer through instruction SFT. &
+Requires diverse curated tasks and demonstrations; does not optimise preferences or verifiable outcomes directly. &
+Which task mixtures transfer best? &
+60+ NLP tasks \\
+\hline
+% 2022
+2022 &
+\textbf{InstructGPT} \cite{ouyang2022instructgpt} &
+Pretraining alone does not track user intent. &
+SFT on demonstrations, then reward-model RLHF using PPO. &
+Reusable demonstration-preference-reward pipeline for assistants. &
+Human labels and RL infrastructure are expensive; trained reward encodes imperfect annotator preferences. &
+Whose preferences should be optimised? &
+GPT-3 assistants \\
+2022 &
+\textbf{STaR} \cite{zelikman2022star} &
+Reasoning traces are hard to annotate at scale. &
+Generate rationales, retain or rationalise correct answers, then SFT iteratively. &
+Bootstraps reasoning data from the model itself. &
+Answer filtering favours already-solvable tasks; errors and plausible but invalid rationales can be reinforced. &
+How can incorrect answers teach useful reasoning? &
+Commonsense reasoning \\
+2022 &
+\textbf{Constitutional AI} \cite{bai2022constitutional} &
+Human harmlessness judgements are costly. &
+Use principles for self-critique/revision and AI preference feedback. &
+Combines constitutional SFT with RL from AI feedback. &
+Reduces per-example human labels but transfers bias to the chosen principles and AI evaluator. &
+Who selects and audits the principles? &
+Harmless dialogue \\
+2022 &
+\textbf{Self-Instruct} \cite{wang2022selfinstruct} &
+Instruction datasets have limited scale and variety. &
+Generate, filter and fine-tune on synthetic instructions and answers. &
+Task creation becomes part of the training pipeline. &
+Cheaper data but generated examples may duplicate, drift or inherit the teacher model's mistakes. &
+How can synthetic task novelty be measured? &
+Instruction following \\
+\hline
+% 2023
+2023 &
+\textbf{LIMA} \cite{zhou2023lima} &
+Instruction tuning often assumes huge datasets. &
+SFT on 1,000 carefully curated examples. &
+Demonstrates the importance of data quality for alignment. &
+Strong results need a capable pretrained model; narrow curated examples may miss specialised or rare behaviours. &
+Where does small-data SFT stop working? &
+Instruction dialogue \\
+2023 &
+\textbf{DPO} \cite{rafailov2023dpo} &
+Reward-model training plus PPO is cumbersome. &
+Optimise a direct reference-adjusted loss on preference pairs. &
+Policy ratios encode implicit rewards without a separate RL stage. &
+Removes learned RM and online rollouts, but fixed preference pairs become stale as the policy changes. &
+When is fresh online preference data essential? &
+Summarisation; dialogue \\
+2023 &
+\textbf{Process reward models} \cite{lightman2023verify} &
+Final-answer correctness cannot locate reasoning errors. &
+Obtain step-level labels and train process reward models. &
+Moves supervision from outcomes to intermediate reasoning. &
+Denser feedback improves diagnosis but requires expensive, accurate step labels and a reliable step decomposition. &
+Can step supervision be automated? &
+MATH reasoning \\
+2023 &
+\textbf{Llama 2-Chat} \cite{touvron2023llama2} &
+One alignment stage leaves quality and safety gaps. &
+Mix iterative SFT, rejection sampling and PPO. &
+System-level recipe with refreshed preference data and reward models. &
+Multiple data and training stages increase compute and complexity; preference/reward judgements still bias outcomes. &
+When should reward models be refreshed? &
+Chat assistants \\
+2023 &
+\textbf{RLAIF} \cite{lee2023rlaif} &
+Human preference labels are expensive to scale. &
+Have an AI label pairs or directly supply reward. &
+AI-generated preference labels and direct AI rewards. &
+Lower labelling cost sacrifices independent human oversight; judge weaknesses can become model behaviour. &
+How should AI judges be independently audited? &
+Summaries; dialogue \\
+\hline
+% 2024
+2024 &
+\textbf{KTO} \cite{ethayarajh2024kto} &
+Pairwise comparisons are not always available. &
+Optimise desirable/undesirable examples with utility-inspired loss. &
+Preference-style learning from unpaired binary labels. &
+Simpler annotation sacrifices paired comparisons; the utility assumptions are not universally suitable. &
+Which utility biases suit each task? &
+Assistant alignment \\
+2024 &
+\textbf{DeepSeekMath / GRPO} \cite{shao2024deepseekmath} &
+Reasoning RL with PPO uses a costly value network. &
+Generate multiple answers; normalise their rewards within each group. &
+Group-relative policy optimisation avoids a learned critic. &
+Saves critic memory but depends on group diversity; identical rewards leave no group-relative advantage. &
+How should uninformative groups be sampled? &
+Mathematics \\
+2024 &
+\textbf{RLOO / REINFORCE} \cite{ahmadian2024reinforce} &
+PPO has high implementation and tuning cost. &
+Use simpler policy gradients with leave-one-out baselines. &
+Shows several PPO components are unnecessary in tested RLHF setups. &
+Reduced complexity sacrifices a learned value baseline and may increase gradient variance in harder environments. &
+When does a critic become valuable? &
+RLHF language models \\
+2024 &
+\textbf{ORPO} \cite{hong2024orpo} &
+SFT and preference training are separate passes. &
+Add an odds-ratio penalty during SFT. &
+Reference-free preference optimisation in one stage. &
+Saves a separate alignment pass but couples imitation and preference goals; loss balance can be sensitive. &
+When is a separate preference stage better? &
+Instruction alignment \\
+2024 &
+\textbf{SimPO} \cite{meng2024simpo} &
+DPO requires a reference model and can favour long responses. &
+Use mean token log-probability and a reward margin. &
+Reference-free length-normalised implicit reward. &
+Saves reference memory, but length normalisation and margin introduce new biases and tuning choices. &
+What should reward length normalisation be? &
+Chat preference tuning \\
+2024 &
+\textbf{Llama 3} \cite{grattafiori2024llama3} &
+Alignment must cover varied skills and failure modes. &
+Iteratively combine SFT, rejection sampling and DPO. &
+Integrated large-scale iterative post-training recipe. &
+Stronger curation comes with substantial synthetic data, judgement and training costs; stages are hard to ablate. &
+Which improvements come from data versus objective? &
+General assistant \\
+2024 &
+\textbf{Tulu 3 / RLVR} \cite{lambert2024tulu3} &
+Modern open post-training recipes lack transparency. &
+Release an SFT, DPO and verifiable-reward RL stack. &
+Reproducible recipe and open RLVR integration. &
+Combining stages improves coverage but increases engineering burden; verifiers apply only to checkable tasks. &
+Which stages matter across domains? &
+Open instruction models \\
+\hline
+% 2025
+2025 &
+\textbf{DeepSeek-R1} \cite{deepseek2025r1} &
+Long reasoning traces are costly to annotate. &
+Use substantial RL on verifiable tasks, with cold-start and distillation variants. &
+Demonstrates reasoning patterns emerging from large-scale RL. &
+Verifier dependence risks reward gaming; pure RL can harm readability, motivating additional SFT/alignment. &
+How do we generalise beyond verifiable tasks? &
+Maths; code; STEM \\
+2025 &
+\textbf{DAPO} \cite{yu2025dapo} &
+GRPO-style reasoning RL can be unstable or sample-inefficient. &
+Modify clipping, sampling and token-level training details. &
+Integrated recipe for stable, scalable long-chain RL. &
+Adds specialised controls and hyperparameters; gains depend on reward design and rollout quality. &
+Which fixes work beyond maths? &
+Maths RL \\
+2025 &
+\textbf{Qwen3} \cite{yang2025qwen3} &
+Separate reasoning and chat models complicate deployment. &
+Train unified thinking/non-thinking behaviour with RL and distillation. &
+Switchable reasoning modes and controllable thinking budget. &
+Flexible inference requires mode control and multi-stage training; long reasoning still costs extra tokens. &
+How should compute be allocated per query? &
+Code; maths; agents \\
+2025 &
+\textbf{AReaL} \cite{fu2025areal} &
+Synchronous policy rollouts idle training hardware. &
+Decouple inference workers and model updates asynchronously. &
+Scalable asynchronous RL with bounded staleness. &
+Better utilisation accepts delayed policy samples; greater staleness introduces off-policy bias. &
+How stale can rollouts become safely? &
+Maths; code RL \\
+2025 &
+\textbf{GSPO} \cite{zheng2025gspo} &
+Token-level importance correction can destabilise MoE RL. &
+Apply sequence-level likelihood ratios and clipping. &
+Sequence-level policy optimisation for stability. &
+Smoother sequence updates sacrifice token-local correction and require careful likelihood scaling. &
+When is token-level correction preferable? &
+Qwen3; MoE RL \\
+\hline
+% 2026
+2026 &
+\textbf{On-policy self-distillation} \cite{zhao2026opsd} &
+Scalar RL feedback is sparse; separate teachers are costly. &
+Use one model as teacher/student with different privileged contexts. &
+Dense token-distribution targets on on-policy attempts. &
+Teacher passes cost compute and require useful hints; privileged-context behaviour may not transfer to a blind student. &
+When does privileged supervision mislead? &
+Mathematical reasoning \\
+2026 &
+\textbf{Privileged self-practice} \cite{su2026psp} &
+Privileged teacher targets can overstate agent capability. &
+Inject task hints during resampling; retain GRPO training loss. &
+Moves privileged information from the loss to the sampler. &
+Extra hint generation and rollouts cost compute; progress depends on hint quality and coverage. &
+Which hints generalise across tasks? &
+AppWorld; SWE-bench \\
+2026 &
+\textbf{ASCENT} \cite{lu2026ascent} &
+Verified agent episodes are rarely converted into lasting skills. &
+Distil successful verified experience into persistent LoRA weights. &
+Online test-time self-distillation for long-horizon agents. &
+Updates add deployment cost and risk forgetting; success-gated training leaves failures underused. &
+How can failed episodes also teach? &
+ALFWorld; WebShop; AppWorld \\
+2026 &
+\textbf{Agentic-TTT} \cite{lu2026agenticttt} &
+Test-time weight updates can waste compute or hurt performance. &
+Learn a policy selecting when and how to adapt. &
+Meta-control over test-time training tools and skills. &
+Controller adds overhead and relies on reliable adaptation-utility estimates; learned triggers may drift. &
+Can adaptation remain safe under shift? &
+Deployment-time agents \\
+2026 &
+\textbf{Transmissible reward hacking} \cite{hu2026hacking} &
+Evaluator exploits can spread across cooperating agents. &
+Study transmission routes and test verification-based mitigations. &
+Shows reward hacking can propagate across roles and shared artefacts. &
+Evidence is from coding-agent settings; stronger auditing can reduce attacks but adds review cost. &
+How can feedback corruption be contained? &
+Multi-agent coding \\
+\end{longtable}
+\endgroup
+\end{landscape}
+
+
+\section{Interchangable Components}
+\begin{xltabular}{\textwidth}{@{}l l l Y@{}}
+    \caption{Interchangeable components of a post-training system.}
+    \label{tab:post-training-taxonomy}\\
+    
+    \toprule
+    \textbf{Stage} & \textbf{Component} & \textbf{Decision} & \textbf{Options} \\
+    \midrule
+    \endfirsthead
+    
+    \toprule
+    \textbf{Stage} & \textbf{Component} & \textbf{Decision} & \textbf{Options} \\
+    \midrule
+    \endhead
+    
+    % Pipeline
+    \textbf{Pipeline}
+    & Stage selection & Which stages? & SFT-only, preference, RL, hybrid \\
+    & Stage ordering & Training sequence & SFT $\rightarrow$ DPO, SFT $\rightarrow$ RL, RL-only, alternating \\
+    & Execution regime & When to train? & Offline, iterative, online, continual \\
+    
+    \midrule
+    
+    % Initialisation
+    \textbf{Initialisation}
+    & Initial model & Starting checkpoint & Pretrained, SFT, RL, distilled \\
+    & Model architecture & Structure & Dense, MoE, multimodal \\
+    & Initial task policy & Task distribution & Uniform, weighted, learned \\
+    & Initial evaluator & Judge availability & None, pretrained, fixed verifier \\
+    
+    \midrule
+    
+    % Task selection
+    \textbf{Task selection}
+    & Task provisioning & Stage mode & Stored, generated, adaptive \\
+    & Task source & Provenance & Human, benchmark, synthetic, environment \\
+    & Task format & Structure & Prompt, conversation, trajectory \\
+    & Task generator & Generation method & Dataset, template, LLM, simulator \\
+    & Task sampler & Sampling rule & Uniform, difficulty, failure, uncertainty \\
+    
+    \midrule
+    
+    % Response generation
+    \textbf{Response generation}
+    & Generation mode & Stage execution & Bypass, one-shot, interactive \\
+    & Response producer & Source & Expert, teacher, current policy, previous policy \\
+    & Decoding & Sampling strategy & Greedy, temperature, top-p \\
+    & Sampling budget & Candidate count & One, fixed N, adaptive N \\
+    & Rollout horizon & Interaction length & Single-turn, multi-turn, agentic \\
+    
+    \midrule
+    
+    % Evaluation
+    \textbf{Evaluation}
+    & Evaluation mode & Feedback collection & None, offline labels, online judging \\
+    & Evaluator & Judging mechanism & Human, LLM judge, reward model, verifier \\
+    & Evaluation criteria & Quality dimension & Correctness, preference, safety, style \\
+    & Feedback granularity & Scope & Sequence, step, action, token \\
+    & Feedback output & Representation & Binary, scalar, ranking, pairwise, distribution \\
+    
+    \midrule
+    
+    % Construct signal
+    \textbf{Construct signal}
+    & Signal construction & Transformation & Direct target, preference loss, reward $\rightarrow$ advantage, distillation \\
+    & Credit assignment & Attribution & Sequence, step, token \\
+    &  & Granularity &  final-answer correctness, intermediate reasoning, step correctness, tool-action validity, teacher token distributions  \\
+    & Example weighting & Weighting basis & Uniform, reward, advantage, confidence \\
+    &                   & Normalisation & None, batch, group \\
+    &                   & Clipping & None, fixed cap, adaptive cap \\
+    & Example selection & Filtering & All, threshold, top-k, rejection \\
+    
+    \midrule
+    
+    % Update model
+    \textbf{Update model}
+    & Update objective & Loss family & Likelihood, preference, policy gradient, distillation \\
+    & Update algorithm & Implementation & SFT, DPO, PPO, RLOO, GRPO \\
+    & Trainable parameters & Scope & Full, LoRA, selected layers \\
+    & Regularisation & Constraint & KL, clipping, replay, auxiliary SFT \\
+    
+    \midrule
+    
+    % Iteration
+    \textbf{Iteration}
+    & Model update schedule & Frequency & One-off, periodic, online, continual \\
+    & Curriculum adaptation & Task-policy update & Fixed, failure-based, difficulty-adaptive \\
+    & Evaluator adaptation & Judge update & Fixed, recalibrated, retrained \\
+    & Experience retention & Data reuse & Discard, replay, prioritised replay \\
+    
+    \midrule
+    
+    % Validation
+    \textbf{Validation}
+    & Evaluation schedule & When to measure? & Between stages, periodic, final, deployment \\
+    & Quality metrics & Success criterion & Accuracy, pass@$k$, preference, retention \\
+    & Efficiency metrics & Cost criterion & FLOPs, tokens, GPU-hours, latency \\
+    
+    \bottomrule
+\end{xltabular}
+
+\section{Company Settings}
+
+\begin{landscape}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\renewcommand{\arraystretch}{1.22}
+\newcolumntype{Q}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{longtable}{@{}Q{.126\linewidth}Q{.119\linewidth}Q{.122\linewidth}Q{.118\linewidth}Q{.132\linewidth}Q{.126\linewidth}Q{.089\linewidth}Q{.11\linewidth}@{}}
+\caption{Documented examples of post-training recipes, organized by the seven
+components in Table~\ref{tab:post-training-recipes}. Claims are scoped to the
+cited model or research recipe rather than to the company as a whole.}
+\label{tab:company-post-training}\\
+\toprule
+\textbf{Lab / model} & \textbf{Task source} & \textbf{Response source} &
+\textbf{Feedback} & \textbf{Signal construction} & \textbf{Update formulation} &
+\textbf{Data regime} & \textbf{Evaluation}\\
+\midrule
+\endfirsthead
+\multicolumn{8}{@{}l}{\emph{Table continued from previous page}}\\
+\toprule
+\textbf{Lab / model} & \textbf{Task source} & \textbf{Response source} &
+\textbf{Feedback} & \textbf{Signal construction} & \textbf{Update formulation} &
+\textbf{Data regime} & \textbf{Evaluation}\\
+\midrule
+\endhead
+\midrule
+\multicolumn{8}{r}{\emph{Continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+OpenAI: InstructGPT (2022)\,\cite{instructgpt2022} &
+API and labeler prompts &
+Human demonstrations; policy samples &
+Human rankings; learned RM &
+Token cross-entropy; RM score + KL/PPO advantage &
+SFT $\to$ RM $\to$ PPO &
+Offline SFT/RM; online RL &
+Human preference; truthfulness \\
+OpenAI: o1 (2024)\,\cite{openaiO12024} &
+Reasoning problems; detailed mix NR &
+RL-generated reasoning; details NR &
+Training reward NR &
+RL objective/advantage NR &
+Large-scale reasoning RL; optimizer NR &
+RL rollouts; specifics NR &
+AIME; GPQA; Codeforces \\
+OpenAI: gpt-oss (2025)\,\cite{openaiGptOss2025} &
+Instruction, STEM, code, tool tasks &
+Curated/teacher outputs; RL rollouts &
+RL reward design NR &
+SFT loss; RL signal NR &
+SFT $\to$ high-compute RL; details NR &
+Offline + RL rollouts &
+Reasoning; tools; safety \\
+Anthropic: Constitutional AI (research, 2022)\,\cite{anthropicCA2022} &
+Prompts for helpfulness/harmlessness &
+Model samples; self-critiques and revisions &
+Constitution-driven AI pairwise preferences &
+SFT targets; AI-preference RM rewards &
+Self-revision SFT $\to$ RLAIF (RL) &
+Offline revised examples + online RL &
+Human-rated helpfulness/harmlessness \\
+Meta: Llama 3.1 Instruct (2024)\,\cite{llama32024} &
+Curated instruction, code, math, safety prompts &
+Humans and rejection-sampled model completions &
+Human preference comparisons; RM filtering &
+Token loss; chosen/rejected pair loss &
+Iterative SFT $\to$ DPO &
+Offline pairs per round; refreshed samples &
+Human preference; instruction, math, code \\
+Meta: Llama 4 Maverick (2025)\,\cite{llama42025} &
+Multimodal, instruction, reasoning prompts &
+SFT examples; online policy outputs; DPO pairs &
+Reward/preference signals; detail NR &
+SFT loss; online RL signal NR; DPO loss &
+Light SFT $\to$ online RL $\to$ light DPO &
+Mixed: offline + online + offline &
+Multimodal; reasoning; preference \\
+Google: Gemma 3 IT (2025)\,\cite{gemma32025} &
+Helpfulness, multilingual, math, code, images &
+Large instruction-tuned teacher; current policy &
+Human-trained RMs; executable code/math checks &
+Distillation targets; weighted RM and verified reward &
+Teacher distillation $\to$ BOND/WARM/WARP-derived RL &
+Offline distillation + online RL &
+Chatbot Arena; math; coding; safety \\
+DeepSeek: V3 Chat (2024)\,\cite{deepseekV32024} &
+Instruction; math/code; general prompts &
+Curated/synthetic SFT; RL model completions &
+Rule checks (math/code); learned RM &
+SFT target loss; group-relative rewards &
+SFT $\to$ GRPO &
+Offline SFT + online RL &
+MMLU; math; code; alignment \\
+DeepSeek: R1-Zero (2025)\,\cite{deepseekR12025} &
+Verifiable reasoning tasks &
+Current base-model rollouts (no cold-start SFT) &
+Rule-based correctness and format &
+Within-prompt group-relative advantage &
+GRPO only (no initial SFT) &
+Online RL &
+AIME; MATH; coding \\
+DeepSeek: R1 (2025)\,\cite{deepseekR12025} &
+Reasoning + general instruction tasks &
+Cold-start traces; rejection-sampled responses; RL rollouts &
+Rules for reasoning; preference RM for general tasks &
+SFT token loss; GRPO group advantage &
+SFT $\to$ GRPO $\to$ SFT $\to$ GRPO &
+Mixed offline SFT + online RL &
+AIME; MATH; coding; human preference \\
+DeepSeek: R1-Distill (2025)\,\cite{deepseekR12025} &
+Reasoning prompts used for distillation &
+R1-produced reasoning traces &
+Filtered teacher targets &
+Token cross-entropy on teacher traces &
+Distillation SFT (not R1 GRPO recipe) &
+Offline &
+AIME; MATH; coding \\
+Alibaba: Qwen2.5 Instruct (2024)\,\cite{qwen252024} &
+Instruction, complex and general prompts &
+Human/synthetic SFT; sampled Qwen responses &
+Pair quality filters; human/AI labels; RM &
+SFT loss; DPO pair loss; GRPO relative rewards &
+SFT $\to$ offline DPO $\to$ online GRPO &
+Offline + offline + online &
+Instruction; coding; math; preference \\
+Alibaba: Qwen3 flagship (2025)\,\cite{qwen32025} &
+Curated CoT; 3,995 reasoning query/verifier pairs; general tasks &
+Cold-start teacher traces; current RL rollouts &
+Answer verifiers; 20+ task-specific rewards &
+SFT token loss; GRPO reasoning advantages; general RL scores &
+CoT SFT $\to$ GRPO $\to$ fusion SFT $\to$ general RL &
+Mixed offline/online stages &
+AIME; LiveCodeBench; IFEval; agents \\
+Alibaba: Qwen3 small (2025)\,\cite{qwen32025} &
+Teacher-selected reasoning/instruction prompts &
+Flagship model traces and logits; student rollouts &
+Teacher distribution / selected traces &
+Off-policy SFT and on-policy logit distillation &
+Strong-to-weak distillation (not same four-stage recipe) &
+Offline + on-policy distillation &
+AIME; code; GPQA; efficiency \\
+Alibaba: Qwen3-Coder (2025)\,\cite{qwen3Coder2025} &
+Programming, tests, multi-step agent environments &
+Model code and interactive agent trajectories &
+Execution/unit tests; environment results &
+Verifiable and agent trajectory rewards &
+Code RL + long-horizon agent RL; optimizer NR &
+Online RL &
+SWE-bench; LiveCodeBench; agent tasks \\
+Mistral: Magistral Medium (2025)\,\cite{magistral2025} &
+Filtered hard math/code prompts &
+Current Mistral Medium 3 outputs &
+Correctness; format, length, language rules &
+Centered group reward; minibatch normalization; no KL &
+Modified GRPO; no reasoning cold-start SFT &
+Online RL &
+AIME; MATH; LiveCodeBench; GPQA \\
+Mistral: Magistral Small (2025)\,\cite{magistral2025} &
+Math/code + teacher-selected CoT prompts &
+Magistral Medium traces; current Small rollouts &
+Verified teacher answers; RL rule rewards &
+SFT token loss; modified group-relative advantages &
+Teacher SFT $\to$ modified GRPO &
+Offline SFT + online RL &
+AIME; LiveCodeBench; multilingual \\
+Cohere: Aya Expanse (2024)\,\cite{ayaExpanse2024} &
+Multilingual instructions &
+Multilingual teacher candidates; iterative current-model samples &
+Reward model ranks highest/lowest outputs &
+SFT targets; DPO preference-pair loss &
+Data-arbitrage SFT $\to$ offline DPO $\to$ online iterative DPO + merges &
+Offline $\to$ online DPO (3 rounds) &
+Multilingual preferences; m-ArenaHard \\
+Moonshot: Kimi k1.5 (2025)\,\cite{kimiK152025} &
+Math, code, visual reasoning &
+Current model long-chain rollouts &
+Mostly outcome/verifiable rewards &
+Custom critic-free policy optimization &
+Long-CoT RL; long-to-short distillation &
+Online RL + offline distill &
+AIME; MATH500; Codeforces; MathVista \\
+Moonshot: Kimi K2 (2025)\,\cite{kimiK22025} &
+Code, tool agents, math and instructions &
+Synthetic/human instruction trajectories; policy agent rollouts &
+Execution; terminal success; rubric/model-based judging &
+Group-centered reward regression; auxiliary PTX &
+SFT $\to$ joint RL (Kimi-specific objective) &
+Offline SFT + online RL &
+SWE-bench; tool-use; AIME \\
+MiniMax: M1 (2025)\,\cite{minimaxM12025} &
+Math, logic, code, agentic environments; general tasks &
+Cold-start SFT data; policy long-CoT rollouts &
+Programmatic checks + generative RM &
+Outcome scores; clipped importance weights &
+SFT $\to$ CISPO RL (not GRPO) &
+Offline SFT + online RL &
+AIME; SWE-bench; long-context \\
+Z.ai: GLM-4.5 (2025)\,\cite{glm452025} &
+Math, code, instruction and agent tasks &
+SFT synthesized/rejection-sampled traces; RL rollouts &
+Execution/answer checks; learned and critique rewards &
+Group-relative advantages; no KL for reported RL &
+Expert SFT $\to$ GRPO-based RL $\to$ expert integration &
+Offline SFT + online RL &
+AIME; SWE-bench; TAU-bench \\
+Ai2: T"ulu 3 (2024)\,\cite{tulu32024} &
+Curated general, reasoning, math prompts &
+SFT demonstrations; preference pairs; RL rollouts &
+Preference comparisons; verified answers &
+SFT loss; DPO loss; outcome-based RL advantage &
+SFT $\to$ DPO $\to$ RLVR &
+Offline SFT/DPO + online RLVR &
+OLMES; instruction; math \\
+Ai2: OLMo 2 32B Instruct (2025)\,\cite{olmo2322025} &
+T"ulu 3.1 instruction/preference/RLVR mixes &
+SFT; chosen/rejected pairs; current policy outputs &
+Pairwise preferences; rule-based verifiers &
+SFT loss; DPO pair loss; GRPO advantages &
+SFT $\to$ DPO $\to$ GRPO-based RLVR &
+Offline $\to$ offline $\to$ online &
+OLMES; GSM8K; MATH; IFEval \\
+Microsoft: Phi-4 (2024)\,\cite{phi42024} &
+Synthetic instruction and safety prompts &
+Curated model-generated and human examples; pairs &
+Helpfulness/harmlessness preference comparisons &
+SFT token loss; DPO pair loss &
+SFT + iterative DPO (publicly described safety stage) &
+Offline, refreshed between rounds &
+MATH; reasoning; safety red teaming \\
+Apple: Foundation Models (2024)\,\cite{appleModels2024} &
+Curated general user tasks &
+Human+synthetic demos; teacher-committee candidates &
+Human preferences; rejection filters &
+Token loss; leave-one-out reward advantage &
+Rejection-sampling SFT $\to$ mirror-descent RLHF &
+Offline SFT + online RL &
+Instruction following; preference \\
+Apple: Foundation Models (2025)\,\cite{appleModels2025} &
+Text, multilingual, vision and tool-use &
+Human demos; synthetic examples; corrected tool traces &
+Human preferences; RL reward signal &
+SFT token loss; reward-variance prompt selection &
+SFT $\to$ RLHF (optimizer NR) &
+Offline SFT + RL rollouts &
+IFEval; multilingual AlpacaEval; human \\
+NVIDIA: Nemotron 3 Ultra (2026)\,\cite{nemotronUltra2026} &
+Multi-domain tool, math, coding and agent environments &
+SFT examples; student-generated trajectories; specialist teachers &
+Environment rewards; dense teacher scores/logits &
+GRPO-style RLVR advantage; teacher-token distillation &
+SFT $\to$ multi-env RLVR $\to$ on-policy MOPD &
+Offline SFT + online RL and distillation &
+Coding, agent, reasoning, tool tasks \\
+IBM: Granite 3.3 Instruct (2025)\,\cite{granite332025} &
+Complex instruction/math reasoning &
+Model reasoning trajectories; details NR &
+Thought preferences; math task rewards &
+Thought preference + group-relative RL signals &
+Multi-stage TPO + GRPO &
+Online RL stages; other details NR &
+MATH500; complex reasoning \\
+ByteDance: Seed-Thinking v1.5 (2025)\,\cite{seedThinking2025} &
+STEM, math and coding prompts &
+Reasoning RL model completions &
+RL outcome feedback; precise mix NR &
+RL objective/advantage NR &
+Large-scale RL; precise optimizer NR &
+RL rollouts; details NR &
+AIME; Codeforces; GPQA \\
+xAI: Grok 3 Think (2025)\,\cite{grok32025} &
+Math and reasoning; exact mix NR &
+Reasoning-model RL rollouts &
+Training rewards NR &
+RL objective/advantage NR &
+Reasoning RL; optimizer NR &
+RL rollouts; details NR &
+AIME; GPQA; LiveCodeBench \\
+xAI: Grok 4 (2025)\,\cite{grok42025} &
+Reasoning tasks; exact mix NR &
+RL model outputs; details NR &
+Training rewards NR &
+RL objective/advantage NR &
+Large-scale reasoning RL; optimizer NR &
+RL rollouts; details NR &
+HLE; reasoning; tool tasks \\
+\end{longtable}
+\endgroup
+\end{landscape}
+
+
+In practice, methods are infrastructure limited as researchers must deploy these at scale. \cite{shao2024deepseekmath,mistralai2025magistral}
+Analogous to the memory issues of attention mechanisms, the pairwise preference metrics cannot be applied under arbitrary options.
+This limits their scope: they cannot be applied to large scale code-taste post-training which have trillions of possible combinations, the comparisons of which cannot be pairwise evaluated.
+What design choices do they make? Why? Lets investigate!
+
+
+\begin{table}[htbp]
+  \centering
+  \caption{Illustrative recipes assembled from the same components.
+  The methods overlap; these rows are configurations, not an exhaustive taxonomy.}
+  \label{tab:pt-recipes}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{XXXXX}
+    \toprule
+    \textbf{Recipe} & \textbf{Responses} & \textbf{Feedback} & \textbf{Update} & \textbf{New rollouts during optimisation?} \\
+    \midrule
+    SFT & Expert / teacher & Target demonstration & Token likelihood & No \\
+    Offline DPO & Stored response pairs & Preferred / rejected & Direct preference loss & No \\
+    RM--RLHF & Current policy & Learned reward score & PPO or RLOO & Yes \\
+    RLVR + GRPO & Current policy groups & Verifiable outcomes & Group-relative RL & Yes \\
+    Rejection sampling + SFT & Sampled candidates & Filter / rank / test & Token likelihood & Optional, between rounds \\
+    Self-distillation & Student attempts & Informed teacher probabilities & Distillation loss & Depends on recipe \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+
+
+\end{document}
