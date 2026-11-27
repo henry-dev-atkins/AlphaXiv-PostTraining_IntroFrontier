@@ -1,3 +1,8 @@
+% Deduplicated from PostTrainingEvolution (12).zip, 19 November 2026.
+% Original entries retained where possible.
+% Citation aliases were consolidated; use main_citations_fixed.tex alongside this file.
+% A cited research paper and a separate author blog may both remain when they are different sources.
+
 @inproceedings{snell2025scaling,
   author = {Snell, Charlie and Lee, Jaehoon and Xu, Kelvin and Kumar, Aviral},
   title = {Scaling {LLM} Test-Time Compute Optimally Can Be More Effective than Scaling Parameters for Reasoning},
@@ -25,16 +30,6 @@
       url={https://arxiv.org/abs/1502.05477}, 
 }
 
-@misc{yue2025limits,
-  author = {Yue, Yang and Chen, Zhiqi and Lu, Rui and Zhao, Andrew and Wang, Zhaokai and Song, Shiji and Huang, Gao},
-  title = {Does Reinforcement Learning Really Incentivize Reasoning Capacity in {LLMs} Beyond the Base Model?},
-  year = {2025},
-  eprint = {2504.13837},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2504.13837}
-}
-
-
 @misc{cloud2025subliminal,
   title={Subliminal Learning: Language Models Transmit Behavioral Traits via Hidden Signals in Data},
   author={Cloud, Alex and Le, Minh and Chua, James and Betley, Jan and Sztyber-Betley, Anna and Hilton, Jacob and Marks, Samuel and Evans, Owain},
@@ -44,8 +39,6 @@
   primaryClass={cs.LG},
   url={https://arxiv.org/abs/2507.14805}
 }
-
-
 
 @inproceedings{gururangan2020dontstop,
   title={Don't Stop Pretraining: Adapt Language Models to Domains and Tasks},
@@ -68,14 +61,6 @@
   year={2025},
   publisher={PMLR},
   url={https://proceedings.mlr.press/v267/bethune25a.html}
-}
-
-@inproceedings{zhou2023lima,
-  title={{LIMA}: Less Is More for Alignment},
-  author={Zhou, Chunting and Liu, Pengfei and Xu, Puxin and Iyer, Srini and Sun, Jiao and Mao, Yuning and Ma, Xuezhe and Efrat, Avia and Yu, Ping and Yu, Lili and Zhang, Susan and Ghosh, Gargi and Lewis, Mike and Zettlemoyer, Luke and Levy, Omer},
-  booktitle={Advances in Neural Information Processing Systems},
-  year={2023},
-  url={https://arxiv.org/abs/2305.11206}
 }
 
 @inproceedings{gloeckle2024multitoken,
@@ -139,18 +124,7 @@
 
 
 % BERT — p. 9
-@inproceedings{bert,
-  author = {Devlin, Jacob and Chang, Ming-Wei and Lee, Kenton and Toutanova, Kristina},
-  title = {{BERT}: Pre-training of Deep Bidirectional Transformers for Language Understanding},
-  booktitle = {Proceedings of NAACL-HLT},
-  year = {2019},
-  pages = {4171--4186},
-  doi = {10.18653/v1/N19-1423},
-  url = {https://aclanthology.org/N19-1423/},
-  note = {First released on arXiv in 2018}
-}
 
-% Reasoning with Sampling — p. 11
 @inproceedings{karan2026sampling,
   author = {Karan, Aayush and Du, Yilun},
   title = {Reasoning with Sampling: Your Base Model is Smarter Than You Think},
@@ -161,6 +135,7 @@
 }
 
 % My Answer is C — p. 11
+
 @inproceedings{wang2024answer,
   author = {Wang, Xinpeng and Ma, Bolei and Hu, Chengzhi and Weber-Genzel, Leon and R{\"o}ttger, Paul and Kreuter, Frauke and Hovy, Dirk and Plank, Barbara},
   title = {{My Answer is C}: First-Token Probabilities Do Not Match Text Answers in Instruction-Tuned Language Models},
@@ -172,18 +147,20 @@
 }
 
 % DeepSeek-R1 — p. 11
+
 @article{guo2025deepseekr1,
   author = {{DeepSeek-AI} and Guo, Daya and others},
-  title = {{DeepSeek-R1}: Incentivizing Reasoning Capability in {LLMs} via Reinforcement Learning},
+  title = {{DeepSeek-R1} incentivizes reasoning in {LLMs} through reinforcement learning},
   journal = {Nature},
   year = {2025},
   volume = {645},
   pages = {633--638},
   doi = {10.1038/s41586-025-09422-z},
-  url = {https://arxiv.org/abs/2501.12948}
+  url = {https://www.nature.com/articles/s41586-025-09422-z}
 }
 
 % R1-Zero critical analysis / Dr. GRPO — pp. 11, 14
+
 @inproceedings{liu2025critical,
   author = {Liu, Zichen and Chen, Changyu and Li, Wenjun and Qi, Penghui and Pang, Tianyu and Du, Chao and Lee, Wee Sun and Lin, Min},
   title = {Understanding {R1-Zero}-Like Training: A Critical Perspective},
@@ -193,6 +170,7 @@
 }
 
 % Rewarding the Unlikely — p. 14
+
 @inproceedings{he2025rewarding,
   author = {He, Andre Wang and Fried, Daniel and Welleck, Sean},
   title = {Rewarding the Unlikely: Lifting {GRPO} Beyond Distribution Sharpening},
@@ -204,6 +182,7 @@
 }
 
 % Weight-Space Programming — p. 14
+
 @misc{takehi2026weights,
   author = {Takehi, Rikiya and Teoh, Jayden and Zhang, Alex and Khattab, Omar},
   title = {Sparks of Weight-Space Programming: {LLMs} Can Natively Read and Write Neural Network Weights},
@@ -214,6 +193,7 @@
 }
 
 % Word Overuse and Alignment — p. 11
+
 @incollection{juzek2026wordoveruse,
   author = {Juzek, Thomas Stephan and Ward, Zina B.},
   title = {Word Overuse and Alignment in Large Language Models: The Influence of Learning from Human Feedback},
@@ -229,15 +209,7 @@
 }
 
 % Process versus outcome supervision — p. 13
-@article{lightman2023verify,
-  author = {Lightman, Hunter and Kosaraju, Vineet and Burda, Yura and Edwards, Harri and Baker, Bowen and Lee, Teddy and Leike, Jan and Schulman, John and Sutskever, Ilya and Cobbe, Karl},
-  title = {Let's Verify Step by Step},
-  journal = {arXiv preprint arXiv:2305.20050},
-  year = {2023},
-  url = {https://arxiv.org/abs/2305.20050}
-}
 
-% Hacker News discussion 1 — p. 11
 @misc{hn2026style,
   author = {{Hacker News contributors}},
   title = {Hacker News Discussion, Item 49444457},
@@ -247,6 +219,7 @@
 }
 
 % Hacker News discussion 2 — p. 11
+
 @misc{hn2026loadbearing,
   author = {{Hacker News contributors}},
   title = {Show {HN}: The Load-Bearing Vocabulary of {Claude}},
@@ -256,6 +229,7 @@
 }
 
 % Original load-bearing vocabulary project
+
 @misc{abraham2026loadbearing,
   author = {Abraham, Louis},
   title = {The Load-Bearing Vocabulary of {Claude}},
@@ -265,6 +239,7 @@
 }
 
 % Nathan Lambert's RLHF book and course — p. 15
+
 @misc{lambert2025rlhf,
   author = {Lambert, Nathan},
   title = {Reinforcement Learning from Human Feedback},
@@ -273,7 +248,6 @@
   eprint = {2504.12501},
   url = {https://rlhfbook.com/course}
 }
-
 
 @inproceedings{razin2025displacement,
   title={Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization},
@@ -294,7 +268,6 @@
   url={https://aclanthology.org/2026.findings-emnlp.639/}
 }
 
-
 @article{xiao2025preferencecollapse,
   title={On the Algorithmic Bias of Aligning Large Language Models with RLHF: Preference Collapse and Matching Regularization},
   author={Xiao, Jiancong and Li, Ziniu and Xie, Xingyu and Getzen, Emily and Fang, Cong and Long, Qi and Su, Weijie J.},
@@ -306,24 +279,12 @@
   doi={10.1080/01621459.2025.2555067}
 }
 
-
 @inproceedings{wen2026reasoning,
   author = {Wen, Xumeng and Liu, Zihan and Zheng, Shun and Ye, Shengyu and Wu, Zhirong and Wang, Yang and Xu, Zhijian and Liang, Xiao and Li, Junjie and Miao, Ziming and Bian, Jiang and Yang, Mao},
   title = {Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base {LLMs}},
   booktitle = {International Conference on Learning Representations},
   year = {2026},
   url = {https://proceedings.iclr.cc/paper_files/paper/2026/hash/517f9b9c227b9dd51dba4560f37165ed-Abstract-Conference.html}
-}
-
-@inproceedings{shao2026spurious,
-  author = {Shao, Rulin and Li, Shuyue Stella and Xin, Rui and Geng, Scott and Wang, Yiping and Oh, Sewoong and Du, Simon Shaolei and Lambert, Nathan and Min, Sewon and Krishna, Ranjay and Tsvetkov, Yulia and Hajishirzi, Hannaneh and Koh, Pang Wei and Zettlemoyer, Luke},
-  title = {Spurious Rewards: Rethinking Training Signals in {RLVR}},
-  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
-  series = {Proceedings of Machine Learning Research},
-  volume = {306},
-  pages = {110167--110207},
-  year = {2026},
-  url = {https://proceedings.mlr.press/v306/shao26d.html}
 }
 
 @inproceedings{bharadwaj2026flattery,
@@ -342,15 +303,6 @@
   year = {2025},
   doi = {10.18653/v1/2025.findings-emnlp.358},
   url = {https://aclanthology.org/2025.findings-emnlp.358/}
-}
-
-@misc{helff2026gaming,
-  author = {Helff, Lukas and Delfosse, Quentin and Steinmann, David and H{\"a}rle, Ruben and Shindo, Hikaru and Schramowski, Patrick and Stammer, Wolfgang and Kersting, Kristian and Friedrich, Felix},
-  title = {{LLMs} Gaming Verifiers: {RLVR} Can Lead to Reward Hacking},
-  year = {2026},
-  eprint = {2604.15149},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2604.15149}
 }
 
 @misc{dong2026tradeoff,
@@ -417,26 +369,6 @@
   url = {https://bitterlesson.org/}
 }
 
-@article{guo2025deepseek,
-  author = {Guo, Daya and others},
-  title = {{DeepSeek-R1} Incentivizes Reasoning in {LLMs} through Reinforcement Learning},
-  journal = {Nature},
-  volume = {645},
-  pages = {633--638},
-  year = {2025},
-  doi = {10.1038/s41586-025-09422-z},
-  url = {https://www.nature.com/articles/s41586-025-09422-z}
-}
-
-@misc{mistralai2025magistral,
-  author = {{Mistral AI}},
-  title = {Magistral},
-  year = {2025},
-  eprint = {2506.10910},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2506.10910}
-}
-
 @misc{shao2024deepseekmath,
   author = {Shao, Zhihong and Wang, Peiyi and Zhu, Qihao and Xu, Runxin and Song, Junxiao and Bi, Xiao and Zhang, Haowei and Zhang, Mingchuan and Li, Y. K. and Wu, Y. and Guo, Daya},
   title = {{DeepSeekMath}: Pushing the Limits of Mathematical Reasoning in Open Language Models},
@@ -445,7 +377,6 @@
   archivePrefix = {arXiv},
   url = {https://arxiv.org/abs/2402.03300}
 }
-
 
 @misc{christiano2017preferences,
   author = {Paul Christiano and others},
@@ -469,14 +400,6 @@
   year = {2021},
   howpublished = {arXiv:2109.01652},
   url = {https://arxiv.org/abs/2109.01652}
-}
-
-@misc{ouyang2022instructgpt,
-  author = {Long Ouyang and others},
-  title = {Training language models to follow instructions with human feedback},
-  year = {2022},
-  howpublished = {arXiv:2203.02155},
-  url = {https://arxiv.org/abs/2203.02155}
 }
 
 @misc{zelikman2022star,
@@ -503,28 +426,12 @@
   url = {https://arxiv.org/abs/2212.10560}
 }
 
-@misc{zhou2023lima,
-  author = {Chunting Zhou and others},
-  title = {LIMA: Less Is More for Alignment},
-  year = {2023},
-  howpublished = {arXiv:2305.11206},
-  url = {https://arxiv.org/abs/2305.11206}
-}
-
 @misc{rafailov2023dpo,
   author = {Rafael Rafailov and others},
   title = {Direct Preference Optimization: Your Language Model is Secretly a Reward Model},
   year = {2023},
   howpublished = {arXiv:2305.18290},
   url = {https://arxiv.org/abs/2305.18290}
-}
-
-@misc{lightman2023verify,
-  author = {Hunter Lightman and others},
-  title = {Let's Verify Step by Step},
-  year = {2023},
-  howpublished = {arXiv:2305.20050},
-  url = {https://arxiv.org/abs/2305.20050}
 }
 
 @misc{touvron2023llama2,
@@ -549,14 +456,6 @@
   year = {2024},
   howpublished = {arXiv:2402.01306},
   url = {https://arxiv.org/abs/2402.01306}
-}
-
-@misc{shao2024deepseekmath,
-  author = {Zhihong Shao and others},
-  title = {DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models},
-  year = {2024},
-  howpublished = {arXiv:2402.03300},
-  url = {https://arxiv.org/abs/2402.03300}
 }
 
 @misc{ahmadian2024reinforce,
@@ -597,14 +496,6 @@
   year = {2024},
   howpublished = {arXiv:2411.15124},
   url = {https://arxiv.org/abs/2411.15124}
-}
-
-@misc{deepseek2025r1,
-  author = {DeepSeek-AI},
-  title = {DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning},
-  year = {2025},
-  howpublished = {arXiv:2501.12948},
-  url = {https://arxiv.org/abs/2501.12948}
 }
 
 @misc{yu2025dapo,
@@ -663,7 +554,6 @@
   url = {https://arxiv.org/abs/2610.05303}
 }
 
-
 @inproceedings{zhou2023lima,
   title     = {{LIMA}: Less Is More for Alignment},
   author    = {Zhou, Chunting and Liu, Pengfei and Xu, Puxin
@@ -702,16 +592,6 @@
   booktitle = {International Conference on Learning Representations},
   year      = {2024},
   url       = {https://proceedings.iclr.cc/paper_files/paper/2024/hash/9543942c237ded1b39b1fd37259ff88e-Abstract-Conference.html}
-}
-
-@article{wang2026cues,
-  title   = {Base Models Can Reason By Taking a Cue From Training Data},
-  author  = {Wang, Sophie L. and Dravid, Amil and Shao, Rulin
-             and Farhat, Kevin and Min, Sewon and Efros, Alexei A.},
-  journal = {arXiv preprint arXiv:2610.06851},
-  year    = {2026},
-  doi     = {10.48550/arXiv.2610.06851},
-  url     = {https://arxiv.org/abs/2610.06851}
 }
 
 @inproceedings{shao2026spurious,
@@ -754,21 +634,6 @@
   booktitle = {International Conference on Learning Representations},
   year      = {2025},
   url       = {https://proceedings.iclr.cc/paper_files/paper/2025/hash/98711dea460bdefe0e651ca23ec98ba2-Abstract-Conference.html}
-}
-
-@inproceedings{xu2026sparse,
-  title     = {Beyond {GRPO} and On-Policy Distillation:
-               An Empirical Sparse-to-Dense Reward Principle
-               for Language-Model Post-Training},
-  author    = {Xu, Yuanda and Sang, Hejian and Zhou, Zhengze
-               and He, Ran and Wang, Zhipeng and Geramifard, Alborz},
-  booktitle = {Findings of the Association for Computational
-               Linguistics: EMNLP 2026},
-  pages     = {13392--13408},
-  year      = {2026},
-  publisher = {Association for Computational Linguistics},
-  doi       = {10.18653/2026.findings-emnlp.639},
-  url       = {https://aclanthology.org/2026.findings-emnlp.639/}
 }
 
 @inproceedings{tan2026scaling,
@@ -826,27 +691,6 @@
   url       = {https://arxiv.org/abs/2504.13837}
 }
 
-@inproceedings{wen2026rlvr,
-  title     = {Reinforcement Learning with Verifiable Rewards
-               Implicitly Incentivizes Correct Reasoning in Base {LLMs}},
-  author    = {Wen, Xumeng and Liu, Zihan and Zheng, Shun
-               and Ye, Shengyu and Wu, Zhirong and Wang, Yang
-               and Xu, Zhijian and Liang, Xiao and Li, Junjie
-               and Miao, Ziming and Bian, Jiang and Yang, Mao},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2026},
-  url       = {https://proceedings.iclr.cc/paper_files/paper/2026/hash/517f9b9c227b9dd51dba4560f37165ed-Abstract-Conference.html}
-}
-
-@misc{instructgpt2022,
-  author = {Ouyang, Long and others},
-  title = {{Training language models to follow instructions with human feedback}},
-  year = {2022},
-  url = {https://arxiv.org/abs/2203.02155},
-  eprint = {2203.02155},
-  eprinttype = {arxiv}
-}
-
 @online{openaiO12024,
   author = {{OpenAI}},
   title = {{Learning to reason with LLMs}},
@@ -866,15 +710,6 @@
   title = {{Constitutional AI: Harmlessness from AI Feedback}},
   year = {2022},
   url = {https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback}
-}
-
-@misc{llama32024,
-  author = {{Llama Team}},
-  title = {{The Llama 3 Herd of Models}},
-  year = {2024},
-  url = {https://arxiv.org/abs/2407.21783},
-  eprint = {2407.21783},
-  eprinttype = {arxiv}
 }
 
 @online{llama42025,
@@ -902,30 +737,12 @@
   eprinttype = {arxiv}
 }
 
-@article{deepseekR12025,
-  author = {{DeepSeek-AI}},
-  title = {{DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning}},
-  year = {2025},
-  url = {https://www.nature.com/articles/s41586-025-09422-z},
-  doi = {10.1038/s41586-025-09422-z},
-  journaltitle = {Nature}
-}
-
 @misc{qwen252024,
   author = {{Qwen Team}},
   title = {{Qwen2.5 Technical Report}},
   year = {2024},
   url = {https://arxiv.org/abs/2412.15115},
   eprint = {2412.15115},
-  eprinttype = {arxiv}
-}
-
-@misc{qwen32025,
-  author = {{Qwen Team}},
-  title = {{Qwen3 Technical Report}},
-  year = {2025},
-  url = {https://arxiv.org/abs/2505.09388},
-  eprint = {2505.09388},
   eprinttype = {arxiv}
 }
 
@@ -987,15 +804,6 @@
   year = {2025},
   url = {https://arxiv.org/abs/2508.06471},
   eprint = {2508.06471},
-  eprinttype = {arxiv}
-}
-
-@misc{tulu32024,
-  author = {Lambert, Nathan and others},
-  title = {{Tulu 3: Pushing Frontiers in Open Language Model Post-Training}},
-  year = {2024},
-  url = {https://arxiv.org/abs/2411.15124},
-  eprint = {2411.15124},
   eprinttype = {arxiv}
 }
 
@@ -1066,7 +874,6 @@
   url = {https://x.ai/news/grok-4}
 }
 
-
 @inproceedings{ouyang2022instructgpt,
   title     = {Training Language Models to Follow Instructions
                with Human Feedback},
@@ -1083,7 +890,6 @@
   year      = {2022},
   url       = {https://papers.neurips.cc/paper_files/paper/2022/hash/b1efde53be364a73914f58805a001731-Abstract-Conference.html}
 }
-
 
 @online{wang2026cuesblog,
   author  = {Wang, Sophie L. and Dravid, Amil and Shao, Rulin
@@ -1121,4 +927,33 @@
   year = {2026},
   howpublished = {arXiv:2610.12822},
   url = {https://arxiv.org/abs/2610.12822}
+}
+
+% Optional primary-source citation for the contamination qualification in the frontier section.
+@inproceedings{wu2026contamination,
+  author    = {Wu, Mingqi and Zhang, Zhihao and Dong, Qiaole and Xi, Zhiheng and Zhao, Jun and Jin, Senjie and Fan, Xiaoran and Zhou, Yuhao and Lv, Huijie and Zhang, Ming and Fu, Yanwei and Liu, Qin and Zhang, Songyang and Zhang, Qi},
+  title     = {Reasoning or Memorization? Unreliable Results of Reinforcement Learning Due to Data Contamination},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {40},
+  number    = {40},
+  pages     = {33944--33952},
+  year      = {2026},
+  doi       = {10.1609/aaai.v40i40.40687},
+  url       = {https://ojs.aaai.org/index.php/AAAI/article/view/40687}
+}
+
+% Optional dated independent analysis of the weight-space programming results.
+@online{huang2026weightprogramming,
+  author  = {Huang, Xuanqiang Angelo},
+  title   = {I Tried to Break Weight Programming},
+  date    = {2026-11-03},
+  url     = {https://flecart.github.io/posts/2026-11-03-i-tried-to-break-weight-programming/}
+}
+
+% Optional technical critique: analyses the linear-algebraic interpretation of the reported weight edits.
+@online{zhi2026weightspace,
+  author = {{ZhiW}},
+  title = {A Closer Look at Sparks of Weight-Space Programming},
+  date = {2026-11-17},
+  url = {https://www.lesswrong.com/posts/PD8Hmzro4N3piJSMP/a-closer-look-at-sparks-of-weight-space-programming}
 }
