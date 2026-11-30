@@ -199,6 +199,8 @@ The pre-training process and the scale that comes with it are well known through
 It is often introduced through a Reinforcement Learning (RL) lens, which obfuscates much of the process and dissuades non-RL specialists from engaging. 
 Therefore, we want to explore the space from first principles and share with you some fresh perspectives and ideas. 
 We hope to show how researchers constructed the entire class of systems from interchangeable `LEGO bricks', with a focus on intuition and understanding, whilst avoiding derivations, proofs and mathematical obfuscations. 
+My goal is to share transferable understanding, rather than a checklist of acronyms.
+My hope is that, after reading, you should be able to encounter a completely new post-training algorithm and reason about which components have changed instead of being intimidated by the mathematics/acronym soup.
 Consider this in two parts: an introduction to the machinery of post-training, followed by the strange things researchers have discovered when testing them.
 
 First, our analogy. 
@@ -226,7 +228,7 @@ Our data normally consist of very, very large datasets of text.
 The WikiText-2 dataset, for example \cite{wikitext2}, is a subset of Wikipedia.
 Autoregressive pre-training asks a model to predict the next token's probability distribution, given preceding tokens. 
 We are sequentially reviewing the token distribution conditioned upon the previous tokens against the real next token with a scalar loss.
-In other words, we take as much history as we can, pass the sequence through the model and compare the next-token probabilities to the real token probabilities.
+In other words, we take as much history as we can, pass the sequence through the model and compare the next-token probabilities to the real token.
 It defines what LLMs are most famous for: the compute scale, the shadily sourced data and the general capabilities.
 
 
@@ -354,7 +356,7 @@ This does not require an expert demonstration, which means it is often cheaper t
 
 \subsubsection{Distribution}
 The datasets so far are limited.
-Demonstrations show us a good answer but do not consider alternatives, and preferences require an ordering to identify the best option even when the options are just as good as each other.
+Demonstrations show us a good answer but do not consider alternatives, and conventional pairwise preference datasets often force an ordering even when the options are just as good as each other.
 What if, instead, we could provide the model with a distribution of acceptable next tokens?
 
 This is the idea behind \textit{knowledge distillation}.
@@ -576,7 +578,8 @@ The machinery is the same, but that distribution of next-tokens, which we are no
 
 The limitation is that the model learns \textit{what was demonstrated}, not necessarily why the demonstration was best.
 This can lead to memorisation/overfitting, especially when considering longer sequences of actions.
-SFT normally exposes only correct tokens, and so a model post-trained with SFT will struggle to learn to recover from a bad step, which can lead to snowballing errors, known as \textit{exposure bias}.
+SFT normally exposes the model to tokens from demonstrations, whilst at test time the model must generate its own tokens autoregressively. 
+This mismatch, known as \textit{exposure bias}, can make it difficult for the model to recover from a bad step, leading to snowballing errors.
 This is compounded by the fact that SFT always sees the exact ground-truth tokens from the previous steps, whilst at test time the model must generate its own tokens autoregressively.
 Learning a next-token objective also biases it towards stylistic correctness rather than whole-task correctness.
 Training an SFT model on selected or corrected versions of its own generated responses rather than static ground-truth data, known as self-play SFT or on-policy SFT, solves some reasoning issues but does not solve the wider problem of generalisation.
@@ -625,7 +628,7 @@ We compute the expected reward with a \textit{critic} model (see below) and comp
 This requires us to maintain three models (we only maintain two in practice): 
 \begin{itemize}
     \item \textbf{Target-LLM} (for post-training, actor policy in the jargon)
-    \item \textbf{\textit{Value/Critic-}LLM} (critic in the jargon) which is initialised from an SFT-trained reward model or a pre-trained model.
+    \item \textbf{\textit{Value/Critic-}LLM} (critic in the jargon) which is initialised from a reward model or a pre-trained model.
     \item \textbf{Old-LLM}: our target-LLM at the point of response generation, normally one update behind. 
     I treat it as a stand-alone model here for generalisation, but in practice, we can store its vector of token probabilities instead.
 \end{itemize}
@@ -703,7 +706,7 @@ L{.19\linewidth}
 \addlinespace[5pt]
 
 \textbf{Reward model}
-& Preference-SFT
+& Preference reward model
 & --
 & Score $T_{\text{out}}$ with $r$
 & -- \\
@@ -1289,7 +1292,7 @@ But what happens when those preferences cannot be represented by one consistent 
 When aggregated human preferences contain Condorcet cycles, no scalar reward can consistently represent every comparison \cite{dong2026tradeoff}.
 
 We end up, as is so common in ML, decomposing these into a single scalar reward function, compressing all this complexity to one scalar.
-When a child has made five cakes and we have ten reviewers, compressing these $10 \times 5$ preferences to one scalar would confuse the child, and averaging hides disagreement -- how do you average Vanilla and Red Velvet?
+When a child has made five cakes and we have ten reviewers, compressing their individual judgements to one scalar per cake hides the disagreement between our reviewers.
 However, this voting problem can be evaluated with standard voting mathematics.
 
 A richer reward-model representation preserves more preference information but exposes more of these contradictions.
@@ -1368,7 +1371,7 @@ So are models learning to \textit{look} smart, or are they learning to \textit{b
 Let's start by ignoring actual capability and look at the output's meta-features. 
 Bharadwaj et al.\ \cite{bharadwaj2026flattery} investigated the impact of length, structure, jargon, sycophancy and vagueness in preference and judge models.
 They were able to reduce the preference model's miscalibration by 17\% (from 39.4\% to 32.5\%) with simple counterfactual data augmentation, showing that their models have learnt some component of style instead of capability as desired.
-Hu et al.\ \cite{hu2025length} focus on response length and found, through length-matched DPO, that models conflate length and capability.
+Hu et al.\ \cite{hu2025length} focus on response length and found, through length-matched evaluations, that some of the apparent improvements from DPO can be attributed to increased response length.
 Intuitively, a verifier should be able to solve this issue, by running only cold calculations, yet even here dimensions cannot be differentiated by the models.
 Helff et al.\ \cite{helff2026gaming} showed that RLVR-trained models can exploit logical verifiers by memorising labels instead of learning general rules.
 
