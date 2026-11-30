@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" version="1.0" class="in-text" default-locale="en-GB">
+ <info>
+  <title>Simple numeric citations for Post-Training LLMs</title>
+  <id>http://example.org/styles/post-training-numeric</id>
+  <category citation-format="numeric"/>
+  <updated>2026-11-30T00:00:00+00:00</updated>
+ </info>
+ <macro name="creator">
+  <names variable="author" delimiter=", "><name name-as-sort-order="first" initialize-with="." delimiter=", "/><et-al term="et-al"/></names>
+ </macro>
+ <macro name="issued">
+  <date variable="issued"><date-part name="year"/></date>
+ </macro>
+ <citation collapse="citation-number">
+  <sort><key variable="citation-number"/></sort>
+  <layout prefix="[" suffix="]" delimiter=", "><text variable="citation-number"/></layout>
+ </citation>
+ <bibliography entry-spacing="1" second-field-align="flush">
+  <sort><key variable="citation-number"/></sort>
+  <layout>
+   <text variable="citation-number" suffix=". "/>
+   <text macro="creator" suffix=". "/>
+   <text variable="title" suffix=". "/>
+   <text variable="container-title" font-style="italic" suffix=". "/>
+   <text macro="issued" suffix=". "/>
+   <text variable="DOI" prefix="doi:" suffix=" "/>
+   <text variable="URL"/>
+  </layout>
+ </bibliography>
+</style>

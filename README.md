@@ -1,61 +1,90 @@
-# Post-Training LLMs: From Introduction to Frontier
+> **Source update note (archive 5):** The latest uploaded `main.tex`, `bib.bib` and all figures exactly match archive 4 and the prior automation project. The new upload only adds an article-oriented README, preserved at `ARTICLE_README.md`. See `diffs/` for exact byte-level comparison and checksums.
 
-A visual, first-principles guide to modern LLM post-training, from supervised fine-tuning and RLHF to the research questions shaping the field in November 2026.
+# Post-Training LLMs — automated LaTeX, HTML and DOCX
 
-**The central question:** Pre-training teaches models to predict language. How do we turn that capability into reliable reasoning, instruction following, and useful behaviour?
+The canonical `main.tex` and `bib.bib` remain your **latest uploaded LaTeX/PDF project**. The export pipeline automatically creates a **Pandoc-compatible intermediate** (`build/article-portable.tex`) and converts it to both HTML and DOCX. **Prose and bibliography entries are not editorially rewritten.** `main.tex` and `bib.bib` are byte-identical to the latest uploaded archive. See `diffs/README.md` for verified SHA-256 hashes.
 
-Rather than treating SFT, PPO, DPO, and GRPO as isolated algorithms, this guide decomposes post-training into interchangeable components:
+## Outputs
 
-**Task Selection → Response Generation → Evaluation → Learning Signal → Model Update**
+- `dist/article.html`: same styled blog family as earlier conversions; figures embedded in the HTML; MathJax is loaded from a CDN when viewed online.
+- `dist/article.docx`: editable Word/Google Docs-compatible file; images, tables, citations and standard equations preserved.
 
-Each stage presents design choices, computational trade-offs, and opportunities for new research.
+## GitHub Actions
 
-## What's covered?
+Commit the source, figures, styles, scripts, tests and workflow files to your repository (no need to commit the `diffs/` review snapshots). The workflow at `.github/workflows/build-article.yml` runs on pushes and pull requests that touch article, asset, test or converter files, or manually from **Actions → Build Post-Training Article → Run workflow**. The successful run has an artifact named **post-training-article** with HTML and DOCX.
 
-**Part I — Understanding post-training**
-- Why pre-training alone is insufficient.
-- The anatomy of a post-training system: datasets, feedback, reward models, verifiers, and optimisation.
-- SFT, PPO, DPO, and GRPO, explained through intuition, visualisations, and descriptive mathematics.
-- The evolution of post-training methods and an example of a modern training recipe (Tulu 3).
+It **fails before conversion** when an unsupported LaTeX command, unsupported environment, missing figure, missing BibTeX citation key or broken `\ref{...}` is introduced. Errors are emitted in GitHub's clickable `::error file=...,line=...::` annotation format.
 
-**Part II — Research at the frontier**
-- **Creating vs eliciting intelligence:** Does RL teach new reasoning capabilities, or make existing ones more accessible?
-- **Why LLMs sound the same:** Human preferences, stylistic convergence, and the unintended consequences of feedback.
-- **Reward and optimisation biases:** What happens when models exploit our evaluation methods rather than learn the behaviours we intended?
-- **The Bitter Lesson:** Does modern post-training contradict or reinforce the argument for general, compute-scalable learning methods?
+The build also refuses to publish if Pandoc silently drops a table, figure, citation, code listing or local anchor.
 
-## Additional resources
+### Example failure
 
-The article includes several reference materials for researchers:
-
-- **Research timeline:** Evolution of post-training methods from 2017 to 2026, including their innovations and limitations.
-- **Component taxonomy:** A breakdown of the design choices available at each stage of post-training.
-- **Practical heuristics:** Evidence-backed research observations, alongside their limitations and failure cases.
-- **Training recipes:** A comparison of publicly documented post-training procedures across major AI labs.
-
-## Repository
-
-The article is written in LaTeX.
-
-- `main.tex` — Main article and appendices.
-- `bib.bib` — Research references.
-- `figures/` — Diagrams and illustrations.
-
-To compile locally, with a LaTeX distribution, `latexmk`, and Biber installed:
-
-```bash
-latexmk -pdf main.tex
+```text
+::error file=main.tex,line=191::Unsupported LaTeX command \rotatebox.
+Use a pre-rendered image for rotated content or implement a tested exporter.
+Validation failed: 1 issue(s). Conversion was stopped before producing incomplete output.
 ```
 
-## Scope
+## Running locally
 
-This is an educational research guide, not an implementation or benchmark study. Its goal is to build intuition, connect research directions, and expose the choices researchers make when designing post-training systems.
+Install Python 3.12+, Pandoc 3.x, and run:
 
-The discussion is based on published research and publicly documented methods through November 2026. 
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python scripts/build.py
+```
 
-I love to speculate, sorry. I made it clear when I do so, hopefully!
+Files appear in `dist/`. The intermediary `build/article-portable.tex` is readable for debugging but need not be edited. Edit **`main.tex`** and `bib.bib` (and original figure assets), not the generated intermediates.
 
----
+### Why the converter uses a second TeX file
 
-**Author:** [Henry Atkins](https://github.com/henryat44)  
-**Last updated:** November 2026
+Your source includes `xltabular`, `tabularx`, complex `longtable` repeated headers, presentation-only landscape page hooks and custom `\newcolumntype` aliases. These work in LaTeX but some break Pandoc or make it silently discard tables. The preprocessing layer converts **only the document presentation wrappers**, including repeated page headers, into supported constructs. It parses each captioned table separately into Pandoc's document AST and then merges it, retaining each cell's wording and native citations.
+
+For DOCX, TeX equation `\label` metadata are moved into separate, invisible targets, and a soft line break in the SFT equation's underbrace label is removed to support Word equations. The text itself remains the same.
+
+## Extending supported syntax safely
+
+1. Add a tested source-to-Pandoc conversion for the new LaTeX feature in `scripts/convert_source.py` or `scripts/assemble_ast.py`.
+2. Add its TeX command/environment to the **strict allowlist** in `scripts/check_source.py` (after the conversion is implemented).
+3. Add a validation test in `tests/` and confirm both outputs are complete.
+
+Do **not** simply disable the validator. Pandoc can silently ignore unfamiliar commands, so successful exit status alone does not guarantee faithful conversion.
+
+### Known limitations
+
+- The command validator checks this manuscript's **supported subset**, rather than general LaTeX. New commands or environments are deliberately rejected until supported.
+- Very complex TikZ, new bespoke macro definitions, or figures requiring a live TeX engine need an explicit converter rule or a pre-rendered image.
+- The DOCX preserves table contents but large 8-column research tables can be more readable in the HTML (horizontal scrolling) than in Word's default portrait pages. Google Docs may reflow Word equations and tables.
+- The self-contained HTML embeds figures and CSS, but **MathJax requires internet** for equation rendering.
+- The source's `\printbibliography` is generated by Pandoc citeproc at the end of the exported document; the original LaTeX/BibLaTeX presentation remains untouched.
+
+## Project layout
+
+```text
+main.tex, bib.bib        Original canonical manuscript and references
+figures/                 Original figures and editable Excalidraw sources
+scripts/check_source.py  Fail-fast validator with GitHub annotations
+scripts/convert_source.py LaTeX presentation-only preprocessing
+scripts/assemble_ast.py  Lossless table isolation and AST merge
+scripts/build.py         End-to-end conversion
+scripts/style_html.py    HTML blog wrapping and figure embedding
+scripts/check_output.py  Strict output integrity check
+styles/blog.css          Blog CSS
+styles/numeric.csl       Numeric reference style
+.github/workflows/       Automatic GitHub Actions build
+```
+
+## What's different in archive (5)?
+
+The latest uploaded source archive, `PostTrainingEvolution (5).zip`, is **byte-identical to archive (4)** for `main.tex`, `bib.bib`, all four PNG figures, and all four Excalidraw diagram files. It introduces one new file: an article-oriented `README.md`. We retained this uploaded file **verbatim** as `ARTICLE_README.md`, to avoid overwriting this workflow's own README.
+
+- `main.tex` and `bib.bib` are identical to the files in both the prior source archive and prior GitHub Actions package.
+- `diffs/main.tex.previous_to_new.patch` and `diffs/bib.bib.previous_to_new.patch` are intentionally **zero bytes**, representing a mathematically exact empty unified diff.
+- `diffs/README.md.previous_to_new.patch` gives the new article README addition.
+- `diffs/all_uploaded_files_sha256.tsv` lists SHA-256 hashes for the complete decompressed source-file inventory.
+- `diffs/source_comparison.html` gives a readable standalone verification report.
+- The conversion scripts are unchanged because the manuscript syntax has not changed.
+- See `WORKFLOW_WALKTHROUGH.md` for the pipeline and validation rationale.
+
+The unchanged source has been locally validated with six regression tests and successfully converted to HTML and DOCX using Pandoc 3.1.11.1. GitHub CI is configured for Pandoc 3.14, which was verified as an existing official release but not executed here.
