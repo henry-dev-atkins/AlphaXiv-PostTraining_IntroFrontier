@@ -198,7 +198,7 @@ Post-training lies at the heart of modern LLM development, transforming pre-trai
 The pre-training process and the scale that comes with it are well known through standard ML education, and post-training can seem very daunting at times. 
 It is often introduced through a Reinforcement Learning (RL) lens, which obfuscates much of the process and dissuades non-RL specialists from engaging. 
 Therefore, we want to explore the space from first principles and share with you some fresh perspectives and ideas. 
-We hope to show how researchers constructed the entire class of systems from interchangeable `LEGO bricks', with a focus on intuition and understanding, whilst avoiding derivations, proofs and mathematical obfuscations. 
+We hope to show how researchers constructed the entire class of systems from interchangeable `LEGO bricks', with a focus on intuition and understanding, whilst avoiding obfuscations by simplifying some maths.
 My goal is to share transferable understanding, rather than a checklist of acronyms.
 My hope is that, after reading, you should be able to encounter a completely new post-training algorithm and reason about which components have changed instead of being intimidated by the mathematics/acronym soup.
 Consider this in two parts: an introduction to the machinery of post-training, followed by the strange things researchers have discovered when testing them.
@@ -229,7 +229,7 @@ The WikiText-2 dataset, for example \cite{wikitext2}, is a subset of Wikipedia.
 Autoregressive pre-training asks a model to predict the next token's probability distribution, given preceding tokens. 
 We are sequentially reviewing the token distribution conditioned upon the previous tokens against the real next token with a scalar loss.
 In other words, we take as much history as we can, pass the sequence through the model and compare the next-token probabilities to the real token.
-It defines what LLMs are most famous for: the compute scale, the shadily sourced data and the general capabilities.
+It defines what LLMs are most famous for: the compute scale, the large scale (controversial) data acquisition and the general capabilities.
 
 
 \paragraph{What Is the Problem?}
@@ -510,7 +510,7 @@ Heuristically, we define the \textit{advantage} as how well the model did compar
 We estimate the advantage against some benchmark, either a baseline reward or an alternative response. 
 If a reward is 0.5 and our critic expected 0.9, we have a negative advantage. 
 If the reward is 0.99, we have a positive advantage.
-The general form of an advantage (there are many variations) is a comparison of expected reward and realised reward:
+A simple estimate of an advantage is a comparison of expected reward and realised reward:
 \begin{equation}
     \label{eqn:PPO_advantage}
     \overbrace{A}^{\text{Advantage}}
@@ -594,7 +594,7 @@ So, if we want to optimise the model's own attempts, rather than simply copying 
 
 \subsubsection{PPO}
 Proximal Policy Optimisation (PPO) optimises the LLM (the \textit{policy/actor}, in the jargon) with RL.
-It optimises our model (policy) whilst constraining it to remain close (proximal) to its original token probability distribution. 
+It optimises our model (policy) whilst encouraging it to remain close (proximal) to the token probability distribution from which it generated its responses.
 In normal optimisation, like pre-training, we want the model to move really far away from its initialisation, but in post-training, we only want minor adjustments.
 
 It is clear that we need to move away from next-token objectives and towards task-based objectives.
@@ -609,7 +609,7 @@ As some readers may know, RL operates in a loop that generally looks like:
 \]
 
 But this opens two problems. 
-First, standard RL may deviate from the pre-training probabilities which we worked so hard to get. 
+Firstly, in each step standard RL may deviate from the token probabilities which we worked so hard to get in pre-training and/or SFT.
 So, let's constrain the updates. 
 Initially, this was done through Trust Region Policy Optimisation (TRPO) \cite{trpo}, which is very computationally expensive. 
 Instead, we settle on PPO, which is computationally cheaper and scalable.
@@ -624,7 +624,7 @@ We now have a loop that looks like:
 \]
 
 How do we compute the advantage of this system?
-We compute the expected reward with a \textit{critic} model (see below) and compute the advantage from this expected future reward through Equation \ref{eqn:PPO_advantage}.
+We estimate future reward with a \textit{critic} model (see below) and compute the advantage using the same intuition as Equation \ref{eqn:PPO_advantage}.
 This requires us to maintain three models (we only maintain two in practice): 
 \begin{itemize}
     \item \textbf{Target-LLM} (for post-training, actor policy in the jargon)
@@ -637,8 +637,9 @@ But because we normally work with text, the reward is not an easy function to co
 It requires text inference capabilities.
 So, let's train a \textit{reward model} to score the outputs of our target model.
 This is normally trained on human preference comparisons, and gives the HF part of Reinforcement Learning with Human Feedback (RLHF).
-Equally, for the same reasons as clipping, we must constrain our updates.
-We decide to measure drift from our original pre-trained model, which I call our \textit{frozen} model, and use it to restrict update sizes.
+
+Equally, we don't want the model to drift too far during the post-training process.
+We decide to measure drift from our initial model (normally SFT-trained), which I call our \textit{frozen} model, and penalise drift away from it.
 Overall, this extends our model list:
 \begin{itemize}
     \item \textbf{Target-LLM} (for post-training, actor policy in the jargon)
@@ -783,6 +784,8 @@ It is worth noting that we have two comparisons that are easy to mix up:
     \item \textbf{Probability Change} is found by comparing old token probabilities with new token probabilities, and
     \item \textbf{Drift} is found by comparing new token probabilities with the frozen model's token probabilities. 
 \end{itemize}
+So, we have two models we want to remain proximal to: our frozen model and the old model.
+We use a KL penalty to discourage overall drift from our frozen model, and clipping to discourage excessively large changes from our old model.
 
 Let's dive into a little maths to tell the story from a different perspective.
 I represent tokens as $T$, $T_{\text{in}}$ and $T_{\text{out}}$.
@@ -804,8 +807,8 @@ We find the change, since response generation, in each token's probability given
     }
 \end{equation}
 This tells us how much the probabilities for the used tokens have moved. 
-Weighting this by advantage (Equation \ref{eqn:PPO_advantage}), we find the advantage-weighted probability, an update method.
-The advantage comes from our value model, whose prediction of the expected reward may be subtracted from the actual reward given.
+Weighting this by advantage (Equation \ref{eqn:PPO_advantage}), we find the advantage-weighted probability ratio.
+The advantage is estimated by comparing our critic model's prediction of future rewards with our estimated realised returns.
 \begin{equation}
     \label{eqn:PPO_UpdateRule}
         \theta \leftarrow \theta
@@ -815,7 +818,7 @@ The advantage comes from our value model, whose prediction of the expected rewar
         \min \left(
             \underbrace{
                 \rho A
-            }_{\text{Advantage-Weighted Probability}},
+            }_{\text{Advantage-Weighted Probability Ratio}},
             \underbrace{
                 \operatorname{clip}(\rho,1\pm \epsilon)A
             }_{\text{Clipping}}
@@ -885,7 +888,7 @@ We optimise a classification-style loss which asks whether the preferred respons
     \right)
 \end{equation}
 
-We no longer sample new responses during training, making post-training far cheaper.
+This allows for offline DPO, and no longer sampling new responses during training, which makes post-training far cheaper.
 Removing the critic and reward model means that we only maintain two models, and only update one of them, making DPO cheaper than conventional PPO.
 Because of this, it remains a key stage in the training process, even alongside other methods.
 
@@ -929,6 +932,7 @@ For a common outcome-reward formulation:
     }
 \end{equation}
 GRPO then uses these advantages in a PPO-style clipped update. 
+The original paper also included a KL penalty against the frozen model directly in the optimisation objective, although this has often been removed in subsequent work.
 
 \begin{figure}
     \centering
@@ -1210,8 +1214,8 @@ Essentially, they can identify preferences which may have been introduced throug
 
 
 \paragraph{Hidden RLHF Hyperparameter: The Human}
-We've operated under the assumption that we should push LLMs to sound more human, but what if we trained humans to sound like a clanker?
-And before you ask, I don't want to hear your `roger, roger' Star Wars impression.
+We've operated under the assumption that we should push LLMs to sound more human, but what if we trained humans to sound like a robot?
+No `roger, roger' impressions please!
 I mean that we should consider using Claudish when communicating with LLMs. 
 
 Hatgis-Kessell et al.\ \cite{hatgis2025humans} investigate how training annotators in decision rules, changing the wording of the comparison question or revealing task statistics can shift human labels towards a preference model and, in doing so, improve reward learning.
@@ -1237,7 +1241,7 @@ Iterating through the loop a few times, you'll find that the original parents we
 
 The impact was investigated by Shumailov et al.\ \cite{shumailov2024collapse}, who demonstrate that recursively training models on synthetic outputs can progressively lose information about the original distribution, particularly its rare events.
 We may be creating a feedback loop which reinforces today's preferred writing styles.
-Some may disregard this with the argument that the human internet contained a lot of idiots and LLMs are still able to see past them to learn to the extremes of capability. 
+Some may disregard this with the argument that the human internet contains a lot of low-quality content and yet LLMs are still able to see past it to learn to the extremes of capability. 
 However, I would point to \textit{Subliminal Learning} \cite{cloud2025subliminal}.
 They show that a teacher paired with a student (with the same base LLM) can, by teaching random number sequences, transfer a preference for owls to the student despite no discussion of animal topics. 
 In the intertwined statistical network we call LLMs, diffuse ideas become intertwined in ways that the human brain would separate. 
@@ -1328,7 +1332,7 @@ Shao et al.\ \cite{shao2026spurious} tried this (on ML models, not children) and
 This shows that we need to be \textit{very} careful when designing methods, because this discovery highlights how delicate these systems are.
 Recall that GRPO uses the group-relative advantages in Equation \ref{eqn:GRPO_advantage} within a PPO-style clipped update, and ask yourself what the consequence of the clipping is. 
 Take a second and come back. 
-The consequence is that any high-probability behaviours already present from pre-training have their probabilities increased even more.
+The consequence is that sometimes high-probability behaviours already present from pre-training have their probabilities increased even more.
 Naively, we might expect that because the group-relative advantages average to zero, the resulting model updates would also cancel each other out. 
 However, a zero average \textit{advantage} does not necessarily imply a zero average \textit{gradient}. 
 The optimiser may still systematically reinforce certain behaviours, even when the rewards themselves contain no useful information.
@@ -1384,6 +1388,8 @@ But what if we could simply ask another LLM to edit the weights directly?
 
 In November 2026, Takehi et al.\ \cite{takehi2026weights} introduced \textit{Weight-Space Programming}, demonstrating that GPT-6 Astra could inspect and modify neural network parameters without conventional gradient-based training.
 In one experiment, Astra edited just 0.016\% of Qwen3.5-0.8B's weights, increasing its reported MATH-500 accuracy from 7.9\% to 48.1\%.
+Interestingly, this was achieved by fixing repetitive reasoning loops, and the researchers found no conclusive improvement when trying to improve the mathematical capabilities of Gemma 3 270M, which rarely exhibited these loops.
+This takes us back to our earlier question of creation versus elicitation.
 The researchers also demonstrate weight interpretation and direct construction of smaller neural networks.
 This paper was released to a mixed reception, and the verdict is still out; however, it is still an interesting idea to explore.
 The research introduces a rather unusual possibility: replacing some parameter updates with reasoning-driven modifications proposed by another model.
